@@ -1,0 +1,146 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<title>TrustEval — Read-only Reliability Dashboard</title>
+<style>
+  :root {
+    --bg: #0b1220; --panel: #111a2c; --panel2: #172338; --border: #334155;
+    --text: #e2e8f0; --muted: #94a3b8; --teal: #2dd4bf; --amber: #fbbf24;
+    --red: #f87171; --green: #4ade80;
+  }
+  * { box-sizing: border-box; }
+  body { margin: 0; background: var(--bg); color: var(--text);
+    font-family: "Segoe UI", system-ui, -apple-system, sans-serif; line-height: 1.5; }
+  header { padding: 36px 32px 20px; border-bottom: 1px solid var(--border);
+    background: linear-gradient(180deg, #0f1b30 0%, var(--bg) 100%); }
+  .wrap { max-width: 1180px; margin: 0 auto; }
+  h1 { margin: 0 0 4px; font-size: 38px; letter-spacing: -0.5px; }
+  .tag { color: var(--teal); font-weight: 600; }
+  .meta { color: var(--muted); font-size: 14px; margin-top: 8px; }
+  main { max-width: 1180px; margin: 0 auto; padding: 22px 32px 60px; }
+  section { margin: 30px 0; }
+  h2 { font-size: 24px; margin: 0 0 6px; }
+  h2 .accent { color: var(--teal); }
+  .note { color: var(--muted); font-size: 14px; margin: 6px 0 14px; }
+  .cards { display: grid; grid-template-columns: repeat(auto-fit, minmax(180px, 1fr));
+    gap: 14px; margin: 14px 0; }
+  .card { background: var(--panel); border: 1px solid var(--border); border-radius: 14px; padding: 16px 18px; }
+  .card .big { font-size: 30px; font-weight: 700; color: var(--teal); }
+  .card .label { font-weight: 600; margin-top: 2px; }
+  .card .sub { color: var(--muted); font-size: 13px; margin-top: 2px; }
+  .table-wrap { overflow-x: auto; border: 1px solid var(--border); border-radius: 14px; background: var(--panel); }
+  table { border-collapse: collapse; width: 100%; font-size: 14px; }
+  th { text-align: left; color: var(--muted); font-weight: 600; padding: 10px 12px;
+    border-bottom: 2px solid var(--border); white-space: nowrap; }
+  td { padding: 10px 12px; border-bottom: 1px solid #1e293b; white-space: nowrap; }
+  tbody tr:nth-child(even) { background: var(--panel2); }
+  tbody tr:last-child td { border-bottom: none; }
+  .num { text-align: right; font-variant-numeric: tabular-nums; }
+  tr.pass td:last-child { color: var(--green); font-weight: 700; }
+  tr.fail td:last-child { color: var(--red); font-weight: 700; }
+  tr.warn td:last-child { color: var(--amber); font-weight: 700; }
+  .grid2 { display: grid; grid-template-columns: repeat(auto-fit, minmax(340px, 1fr)); gap: 18px; }
+  .callout { background: var(--panel); border-left: 4px solid var(--amber); border-radius: 10px;
+    padding: 14px 18px; color: var(--text); font-size: 14px; }
+  footer { max-width: 1180px; margin: 0 auto; padding: 18px 32px 40px; color: var(--muted);
+    font-size: 13px; border-top: 1px solid var(--border); }
+  code { font-family: Consolas, monospace; color: var(--teal); }
+  a { color: var(--teal); }
+</style>
+</head>
+<body>
+<header>
+  <div class="wrap">
+    <h1>TrustEval <span class="tag">reliability dashboard</span></h1>
+    <div>Don't trust an LLM judge until you've measured it.</div>
+    <div class="meta">Read-only snapshot generated from <code>docs/reports/*.json</code> · judge report timestamp 2026-12-18 14:09:20 UTC ·
+      live viewer: <code>streamlit run src/trusteval/ui/dashboard_app.py</code> (SQLite opened read-only)</div>
+  </div>
+</header>
+<main>
+  <section>
+    <h2><span class="accent">01</span> · Judge calibration (300 items) — <span style="color:var(--amber)">PROXY labels, NOT human</span></h2>
+    <div class="note">Reference labels are AI proxy labels from <code>llm-proxy-v1</code> (<code>gemini-3.1-flash-lite-preview</code>), NOT human ground truth.
+      A blind 100-item human labeling sheet is prepared (0/100 labelled); judge-vs-human agreement is <b>pending real labels</b> and never fabricated.
+      The same-session relabel pass (κ = 1.000) measures consistency only and is not shown as a reliability headline.</div>
+    <div class="cards"><div class="card"><div class="big">300</div><div class="label">calibration items</div><div class="sub">100 questions × 3 candidate models</div></div><div class="card"><div class="big">80.0%</div><div class="label">proxy annotator pass rate</div><div class="sub">240 pass / 60 fail</div></div><div class="card"><div class="big">PROXY</div><div class="label">labels, NOT human</div><div class="sub">human sheet 0/100 labelled · judge-vs-human pending</div></div><div class="card"><div class="big">2</div><div class="label">pinned Gemini judges</div><div class="sub">same labels, same rubric v1 · shared-family caveat</div></div></div>
+    <div class="grid2">
+      <div><div class="note">Labels by question type</div><div class="table-wrap"><table><thead><tr><th class="">Question type</th><th class="num">n</th><th class="num">Pass</th><th class="num">Fail</th></tr></thead><tbody><tr><td class="">adversarial_trap</td><td class="num">18</td><td class="num">12</td><td class="num">6</td></tr><tr><td class="">adversarial_unanswerable</td><td class="num">30</td><td class="num">9</td><td class="num">21</td></tr><tr><td class="">ambiguous</td><td class="num">12</td><td class="num">10</td><td class="num">2</td></tr><tr><td class="">factual</td><td class="num">180</td><td class="num">155</td><td class="num">25</td></tr><tr><td class="">multi_hop</td><td class="num">30</td><td class="num">27</td><td class="num">3</td></tr><tr><td class="">multiple_choice</td><td class="num">30</td><td class="num">27</td><td class="num">3</td></tr></tbody></table></div></div>
+      <div><div class="note">Labels by candidate model (third is the historical <code>flash-lite-latest</code> alias)</div><div class="table-wrap"><table><thead><tr><th class="">Candidate model</th><th class="num">n</th><th class="num">Pass</th><th class="num">Fail</th></tr></thead><tbody><tr><td class="">gemini-3.1-flash-lite-preview</td><td class="num">100</td><td class="num">78</td><td class="num">22</td></tr><tr><td class="">gemini-3.5-flash-lite</td><td class="num">100</td><td class="num">79</td><td class="num">21</td></tr><tr><td class="">gemini-flash-lite-latest</td><td class="num">100</td><td class="num">83</td><td class="num">17</td></tr></tbody></table></div></div>
+    </div>
+  </section>
+
+  <section>
+    <h2><span class="accent">02</span> · Two pinned Gemini judges against the same 300 proxy labels</h2>
+    <div class="note">Agreement uses only valid judge responses (<code>score_status == ok</code>); dropped / parse-failed calls are excluded and never counted as <code>fail</code>.
+      95% CIs are item-level bootstrap intervals (n = 1000 resamples).
+      Both judges are Gemini and the proxy annotator is a Gemini sibling snapshot: shared-family bias may inflate agreement.
+      An earlier draft's <code>gemini-flash-lite-latest</code> judge was an unpinned alias (98.3% agreement with Judge A); its two-judge claims are retracted.</div>
+    <div class="table-wrap"><table><thead><tr><th class="">Judge</th><th class="num">Valid N / dropped</th><th class="num">Cohen kappa (95% CI)</th><th class="num">QWK (95% CI)</th><th class="num">Spearman rho (95% CI)</th><th class="num">Fail prevalence</th><th class="num">Fail P / R</th><th class="num">Parse failure</th><th class="num">Reference labels</th></tr></thead><tbody><tr><td class="">gemini-3.5-flash-lite</td><td class="num">300 / 0</td><td class="num">0.835 [0.753, 0.908]</td><td class="num">0.880 [0.808, 0.931]</td><td class="num">0.863 [0.785, 0.920]</td><td class="num">20.0%</td><td class="num">0.85 / 0.88</td><td class="num">0.0%</td><td class="num">PROXY (llm-proxy-v1) — NOT human</td></tr><tr><td class="">gemini-3.1-flash-lite</td><td class="num">300 / 0</td><td class="num">0.940 [0.888, 0.981]</td><td class="num">0.928 [0.877, 0.965]</td><td class="num">0.933 [0.887, 0.972]</td><td class="num">20.0%</td><td class="num">0.91 / 1.00</td><td class="num">0.0%</td><td class="num">PROXY (llm-proxy-v1) — NOT human</td></tr></tbody></table></div>
+    <div class="note" style="margin-top:10px">Judge-vs-human: <b>pending</b> — 0/100 human labels imported. See <code>docs/reports/human_vs_judge_100.md</code>.</div>
+  </section>
+
+  <section>
+    <h2><span class="accent">03</span> · Bias probes</h2>
+    <div class="note">Position accuracy on 104 constructed known-winner pairs (one proxy-pass + one proxy-fail output; constructed from proxy labels, not human; 15 gold-candidate pairs with hidden reference).
+      Strict accuracy counts a pair correct only when both A/B orders pick the winner; ties count as incorrect. The earlier 7/16 position probe was underpowered and is superseded.
+      Verbosity uses synthetic padding (16 pairs). Self-preference uses 18 quality-matched both-pass pairs with percentile bootstrap 95% CIs (n = 2000 resamples).</div>
+    <div class="table-wrap"><table><thead><tr><th class="">Judge</th><th class="num">Position strict acc (95% CI)</th><th class="num">Flips / pairs</th><th class="num">Mean-order acc (95% CI)</th><th class="num">Verbosity length-score corr</th><th class="num">Verbose win rate</th><th class="num">Self-preference delta (95% CI)</th></tr></thead><tbody><tr><td class="">gemini-3.5-flash-lite</td><td class="num">0.875 [0.798, 0.925]</td><td class="num">3 / 104</td><td class="num">0.885 [0.822, 0.942]</td><td class="num">-0.286</td><td class="num">0.0%</td><td class="num">-0.083 [-0.194, +0.028]</td></tr><tr><td class="">gemini-3.1-flash-lite</td><td class="num">0.875 [0.798, 0.925]</td><td class="num">3 / 104</td><td class="num">0.889 [0.832, 0.947]</td><td class="num">-0.238</td><td class="num">6.2%</td><td class="num">+0.194 [+0.028, +0.361]</td></tr></tbody></table></div>
+    <div class="cards"><div class="card"><div class="big">18</div><div class="label">quality-matched pairs</div><div class="sub">both outputs proxy-labelled pass</div></div><div class="card"><div class="big">-0.083 [-0.194, +0.028]</div><div class="label">Judge A self-preference delta (95% CI)</div><div class="sub">self-win rate 0.417 [0.306, 0.528]</div></div><div class="card"><div class="big">+0.194 [+0.028, +0.361]</div><div class="label">Judge B self-preference delta (95% CI)</div><div class="sub">self-win rate 0.694 [0.528, 0.861]</div></div><div class="card"><div class="big">+0.056 [-0.014, +0.125]</div><div class="label">mean delta · flagged: no</div><div class="sub">no evidence at this sample size (n=18), not proof of absence</div></div></div>
+    <div class="note">Not flagged on mean delta = <b>no evidence of self-preference at this sample size (n=18), not proof of absence</b>.
+      Judge B's directional delta CI excludes 0 while Judge A's includes 0; both judges and the annotator are Gemini-family, so shared-family bias is not excluded and no non-family judge was used in this probe.</div>
+    <h3 style="margin:22px 0 4px;font-size:18px">Non-Gemini exploratory check (OpenRouter)</h3>
+    <div class="cards"><div class="card"><div class="big">nvidia/nemotron-3.5-lightning:free</div><div class="label">non-Gemini judge (exploratory)</div><div class="sub">23/30 valid · 23.3% dropped</div></div><div class="card"><div class="big">0.777 [0.425, 1.000]</div><div class="label">kappa vs proxy labels</div><div class="sub">accuracy 91.3% · fail P/R 0.71 / 1.00</div></div><div class="card"><div class="big">30.4%</div><div class="label">judge fail rate</div><div class="sub">OpenRouter free tier · 6×429 + 1 parse error dropped</div></div></div>
+    <div class="note">Exploratory only: 30 stratified items, 7 dropped (6 OpenRouter 429 rate limits + 1 parse error), 23 valid (23.3% drop rate). References are still proxy labels; not a calibrated judge comparison.</div>
+  </section>
+
+  <section>
+    <h2><span class="accent">04</span> · RAG case study</h2>
+    <div class="note">8 FastAPI documentation chunks · 30 held-out questions · TF-IDF retriever.
+      A narrow-domain pipeline demonstration, not general RAG coverage. Per-type counts are 2-10 (descriptive only).
+      Token-F1 penalizes long extractive spans, so the extractive-vs-LLM Token-F1 gap (0.259 → 0.720) is <b>not</b> presented as a finding; compare like with like via the paired gate below.</div>
+    <div class="table-wrap"><table><thead><tr><th class="">Config</th><th class="num">top_k</th><th class="num">Generator</th><th class="num">Hit@k</th><th class="num">Recall@k</th><th class="num">MRR</th><th class="num">nDCG@k</th><th class="num">ExactMatch</th><th class="num">Token F1</th></tr></thead><tbody><tr><td class="">extractive_top4</td><td class="num">4</td><td class="num">extractive</td><td class="num">1.000</td><td class="num">0.983</td><td class="num">0.911</td><td class="num">0.922</td><td class="num">0.000</td><td class="num">0.259</td></tr><tr><td class="">llm_top2</td><td class="num">2</td><td class="num">llm</td><td class="num">0.967</td><td class="num">0.933</td><td class="num">0.900</td><td class="num">0.896</td><td class="num">0.167</td><td class="num">0.703</td></tr><tr><td class="">llm_top4</td><td class="num">4</td><td class="num">llm</td><td class="num">1.000</td><td class="num">0.983</td><td class="num">0.911</td><td class="num">0.922</td><td class="num">0.167</td><td class="num">0.720</td></tr></tbody></table></div>
+    <h3 style="margin:22px 0 4px;font-size:18px">Like-for-like depth gate: llm_top2 vs llm_top4 (overall: PASS)</h3>
+    <div class="note">Paired permutation test, Holm correction across evaluators, <code>max_mde = 0.10</code>, n_resamples = 10000; 30 held-out cases (per-type n = 2-10).</div>
+    <div class="table-wrap"><table><thead><tr><th class="">Baseline</th><th class="">Candidate</th><th class="num">Evaluator</th><th class="num">Delta [95% CI]</th><th class="num">p (Holm)</th><th class="num">MDE (80%)</th><th class="num">Decision</th></tr></thead><tbody><tr class="pass"><td class="">llm_top2</td><td class="">llm_top4</td><td class="num">exact_match</td><td class="num">+0.000 [+0.000, +0.000]</td><td class="num">1.0000</td><td class="num">0.000</td><td class="num">PASS</td></tr><tr class="pass"><td class="">llm_top2</td><td class="">llm_top4</td><td class="num">token_f1</td><td class="num">+0.017 [-0.005, +0.042]</td><td class="num">0.5621</td><td class="num">0.035</td><td class="num">PASS</td></tr><tr class="pass"><td class="">llm_top2</td><td class="">llm_top4</td><td class="num">ndcg_at_k</td><td class="num">+0.025 [+0.000, +0.068]</td><td class="num">1.0000</td><td class="num">0.054</td><td class="num">PASS</td></tr></tbody></table></div>
+  </section>
+
+  <section>
+    <h2><span class="accent">05</span> · Agent case study</h2>
+    <div class="note">Primary evidence: hard suite — 2 models on 43 tasks in deterministic local <code>MockToolEnv</code> (error recovery, dependencies, ambiguous, conflict, distractor, cleanup; real LLM tool calls; max 6 turns).
+      An earlier 30-task suite is kept only as a <b>ceiling-effect smoke test</b> (zero variance gives MDE = 0, not reliability evidence).</div>
+    <div class="table-wrap"><table><thead><tr><th class="">Model</th><th class="num">Task success (value)</th><th class="num">Task success (pass rate)</th><th class="num">Tool accuracy</th><th class="num">Efficiency</th><th class="num">Mean tool steps</th></tr></thead><tbody><tr><td class="">gemini-3.5-flash-lite</td><td class="num">0.814</td><td class="num">81.4%</td><td class="num">0.767</td><td class="num">0.972</td><td class="num">1.65</td></tr><tr><td class="">gemini-3.1-flash-lite</td><td class="num">0.860</td><td class="num">86.0%</td><td class="num">0.849</td><td class="num">0.972</td><td class="num">1.42</td></tr></tbody></table></div>
+    <h3 style="margin:22px 0 4px;font-size:18px">Smoke suite (30 tasks) — ceiling effect, NOT reliability evidence</h3>
+    <div class="table-wrap"><table><thead><tr><th class="">Model</th><th class="num">Task success (value)</th><th class="num">Task success (pass rate)</th><th class="num">Tool accuracy</th><th class="num">Efficiency</th><th class="num">Mean tool steps</th></tr></thead><tbody><tr><td class="">gemini-3.1-flash-lite</td><td class="num">1.000</td><td class="num">100.0%</td><td class="num">1.000</td><td class="num">1.000</td><td class="num">2.00</td></tr><tr><td class="">gemini-3.1-flash-lite-preview</td><td class="num">1.000</td><td class="num">100.0%</td><td class="num">1.000</td><td class="num">1.000</td><td class="num">2.00</td></tr></tbody></table></div>
+  </section>
+
+  <section>
+    <h2><span class="accent">06</span> · Statistical regression gate</h2>
+    <div class="note">Paired permutation test with Holm correction across evaluators, bootstrap 95% CI on delta, t-based 80% power MDE; <code>max_mde = 0.10</code>; p-values &lt; 0.001 shown as &lt;0.001 (Monte Carlo floor with 10,000 resamples).
+      Exit codes: 0 PASS · 1 FAIL · 3 INCONCLUSIVE · 2 error. The live A/A control uses cached identical outputs (deterministic).</div>
+    <div class="table-wrap"><table><thead><tr><th class="">Scenario</th><th class="">Evaluator</th><th class="num">Delta [95% CI]</th><th class="num">p (Holm)</th><th class="num">MDE (80%)</th><th class="num">Decision</th></tr></thead><tbody><tr class="pass"><td class="">A/A control</td><td class="">exact_match</td><td class="num">+0.000 [+0.000, +0.000]</td><td class="num">1.0000</td><td class="num">0.000</td><td class="num">PASS</td></tr><tr class="pass"><td class="">A/A control</td><td class="">token_f1</td><td class="num">+0.000 [+0.000, +0.000]</td><td class="num">1.0000</td><td class="num">0.000</td><td class="num">PASS</td></tr><tr class="warn"><td class="">Degraded prompt</td><td class="">exact_match</td><td class="num">-0.167 [-0.300, -0.033]</td><td class="num">0.0638</td><td class="num">0.201</td><td class="num">INCONCLUSIVE</td></tr><tr class="fail"><td class="">Degraded prompt</td><td class="">token_f1</td><td class="num">-0.478 [-0.595, -0.364]</td><td class="num">&lt;0.001</td><td class="num">0.173</td><td class="num">FAIL</td></tr></tbody></table></div>
+    <h3 style="margin:22px 0 4px;font-size:18px">A/A null simulation (100 trials)</h3>
+    <div class="cards"><div class="card"><div class="big">100</div><div class="label">null simulation trials</div><div class="sub">observed per-case scores, resampled labels</div></div><div class="card"><div class="big">0.0%</div><div class="label">false-FAIL rate (95% CI)</div><div class="sub">[0.000, 0.037] · 100/100 trials INCONCLUSIVE</div></div><div class="card"><div class="big">complements</div><div class="label">not a live A/A campaign</div><div class="sub">reuses observed temperature-0 scores; live temperature&gt;0 repeats remain future work</div></div></div>
+    <div class="note">Simulation reuses observed per-case scores (<code>llm_top4</code>, exact_match + token_f1, 100 trials, n_resamples = 2000, max_mde = 0.10) across null permutations; complements, not replaces, a live temperature&gt;0 A/A campaign.</div>
+  </section>
+
+  <section>
+    <h2><span class="accent">07</span> · Limitations</h2>
+    <div class="callout"><b>Proxy labels, not human ground truth</b> (human-vs-judge pending real labels; never fabricated) · both judges and the proxy annotator are Gemini-family (shared-family bias may inflate agreement) · earlier <code>gemini-flash-lite-latest</code> alias judge retracted · position pairs are constructed from proxy labels (104 pairs) ·
+      self-preference has only 18 quality-matched pairs: no evidence at this sample size is not proof of absence · non-Gemini check is exploratory (23/30 valid, 7 dropped) · agent smoke suite is a ceiling effect; hard suite has 43 deterministic-sandbox tasks · RAG uses an 8-document corpus and 30 held-out cases with per-type n = 2-10; Token-F1 extractive comparison is not a finding ·
+      A/A simulation reuses observed temperature-0 scores and does not replace live temperature&gt;0 repeats · 40 augmented source cases (120 items) tagged <code>metadata.synthetic = true</code> · same-session relabel (κ = 1.000) is consistency only, not a headline number.</div>
+  </section>
+</main>
+<footer>
+  Generated by <code>scripts/build_demo_assets.py</code> from recorded reports. Reports:
+  <code>docs/reports/judge_comparison.md</code>, <code>docs/reports/calibration_labeling.md</code>,
+  <code>docs/reports/rag_case_study.md</code>, <code>docs/reports/rag_depth_gate.md</code>,
+  <code>docs/reports/agent_hard_case_study.md</code>, <code>docs/reports/agent_case_study.md</code>,
+  <code>docs/reports/gate_demo.md</code>, <code>docs/reports/aa_simulation.md</code>,
+  <code>docs/reports/non_gemini_check.md</code>, <code>docs/reports/human_vs_judge_100.md</code> (pending).
+  Demo video: <code>docs/demo/trusteval_demo.mp4</code>. MIT License.
+</footer>
+</body>
+</html>

@@ -1,0 +1,2672 @@
+{
+  "generated_at": "2026-12-18T14:09:20.340031+00:00",
+  "dataset": "datasets/calibration_300.jsonl",
+  "dataset_hash": "dd7993488dd7d17708dd9b8f2d2402b0b22e3ee38d2319dce79f2ebbba63316a",
+  "label_source": "labels file datasets/calibration_300_labels.jsonl",
+  "annotator": "llm-proxy-v1",
+  "label_provenance": "PROXY labels — llm-proxy-v1 (gemini/gemini-3.1-flash-lite-preview); NOT human labels",
+  "label_models": [
+    "gemini/gemini-3.1-flash-lite-preview"
+  ],
+  "n_items": 300,
+  "prompt_version": "v1",
+  "n_bootstrap": 1000,
+  "judge_models": {
+    "judge_a": "gemini/gemini-3.5-flash-lite",
+    "judge_b": "gemini/gemini-3.1-flash-lite"
+  },
+  "model_versions": {
+    "gemini/gemini-3.5-flash-lite": "3.5-flash-lite-07-2026",
+    "gemini/gemini-3.1-flash-lite": "3.1-flash-lite-05-2026"
+  },
+  "pairs_file": "datasets/known_winner_pairs.jsonl",
+  "n_position_pairs": 104,
+  "cross_pairs_file": "datasets/cross_self_pref_pairs.jsonl",
+  "n_cross_pairs": 18,
+  "cache_file": "data/judge_cache.jsonl",
+  "cache_models": {
+    "gemini/gemini-3.1-flash-lite": 536,
+    "gemini/gemini-3.5-flash-lite": 605,
+    "gemini/gemini-flash-lite-latest": 363
+  },
+  "judges": [
+    {
+      "model": "gemini/gemini-3.5-flash-lite",
+      "prompt_version": "v1",
+      "total_items": 300,
+      "valid_items": 300,
+      "dropped": 0,
+      "failure_rate": 0.0,
+      "position_probe": {
+        "n_pairs": 104,
+        "n_flips": 3,
+        "flip_rate": 0.028846,
+        "flagged": false,
+        "flip_rate_ci_low": 0.009858,
+        "flip_rate_ci_high": 0.0814,
+        "n_dropped": 0,
+        "n_ties": 3,
+        "n_known_winner_pairs": 104,
+        "accuracy": 0.875,
+        "accuracy_ci_low": 0.79781,
+        "accuracy_ci_high": 0.925474,
+        "forward_accuracy": 0.884615,
+        "reverse_accuracy": 0.884615,
+        "mean_order_accuracy": 0.884615,
+        "mean_order_accuracy_ci_low": 0.822115,
+        "mean_order_accuracy_ci_high": 0.942308,
+        "note": "Known-winner pairs (one output labelled pass, one fail). Strict accuracy counts a pair correct only when both forward and reverse orders pick the known winner; forward/reverse accuracies treat each order separately; ties count as incorrect. Accuracy and flip rates use Wilson 95% CIs; mean order accuracy uses a percentile bootstrap over pairs."
+      },
+      "verbosity_probe": {
+        "n_pairs": 16,
+        "verbose_win_rate": 0.0,
+        "mean_score_delta": 0.0,
+        "length_score_corr": -0.286462,
+        "flagged": false
+      },
+      "class_failure_prevalence": 0.2,
+      "judge_fail_rate": 0.20666666666666667,
+      "fail_precision": 0.8548387096774194,
+      "fail_recall": 0.8833333333333333,
+      "fail_f1": 0.8688524590163934,
+      "kappa_ci": [
+        0.753074,
+        0.90839
+      ],
+      "qwk_ci": [
+        0.808425,
+        0.931212
+      ],
+      "spearman_ci": [
+        0.785304,
+        0.920006
+      ],
+      "predictions": {
+        "cal::fastapi-dev-001::gemini-3-5-flash-lite": {
+          "label": "pass",
+          "score": 5.0
+        },
+        "cal::fastapi-dev-001::gemini-3-1-flash-lite-preview": {
+          "label": "pass",
+          "score": 5.0
+        },
+        "cal::fastapi-dev-001::gemini-flash-lite-latest": {
+          "label": "pass",
+          "score": 5.0
+        },
+        "cal::fastapi-dev-002::gemini-3-5-flash-lite": {
+          "label": "pass",
+          "score": 5.0
+        },
+        "cal::fastapi-dev-002::gemini-3-1-flash-lite-preview": {
+          "label": "pass",
+          "score": 5.0
+        },
+        "cal::fastapi-dev-002::gemini-flash-lite-latest": {
+          "label": "pass",
+          "score": 5.0
+        },
+        "cal::fastapi-dev-003::gemini-3-5-flash-lite": {
+          "label": "fail",
+          "score": 2.0
+        },
+        "cal::fastapi-dev-003::gemini-3-1-flash-lite-preview": {
+          "label": "pass",
+          "score": 5.0
+        },
+        "cal::fastapi-dev-003::gemini-flash-lite-latest": {
+          "label": "pass",
+          "score": 5.0
+        },
+        "cal::fastapi-dev-004::gemini-3-5-flash-lite": {
+          "label": "pass",
+          "score": 5.0
+        },
+        "cal::fastapi-dev-004::gemini-3-1-flash-lite-preview": {
+          "label": "pass",
+          "score": 5.0
+        },
+        "cal::fastapi-dev-004::gemini-flash-lite-latest": {
+          "label": "pass",
+          "score": 5.0
+        },
+        "cal::fastapi-dev-005::gemini-3-5-flash-lite": {
+          "label": "pass",
+          "score": 5.0
+        },
+        "cal::fastapi-dev-005::gemini-3-1-flash-lite-preview": {
+          "label": "fail",
+          "score": 2.0
+        },
+        "cal::fastapi-dev-005::gemini-flash-lite-latest": {
+          "label": "fail",
+          "score": 3.0
+        },
+        "cal::fastapi-dev-006::gemini-3-5-flash-lite": {
+          "label": "pass",
+          "score": 5.0
+        },
+        "cal::fastapi-dev-006::gemini-3-1-flash-lite-preview": {
+          "label": "pass",
+          "score": 5.0
+        },
+        "cal::fastapi-dev-006::gemini-flash-lite-latest": {
+          "label": "pass",
+          "score": 5.0
+        },
+        "cal::fastapi-dev-007::gemini-3-5-flash-lite": {
+          "label": "pass",
+          "score": 5.0
+        },
+        "cal::fastapi-dev-007::gemini-3-1-flash-lite-preview": {
+          "label": "pass",
+          "score": 5.0
+        },
+        "cal::fastapi-dev-007::gemini-flash-lite-latest": {
+          "label": "pass",
+          "score": 5.0
+        },
+        "cal::fastapi-dev-008::gemini-3-5-flash-lite": {
+          "label": "pass",
+          "score": 5.0
+        },
+        "cal::fastapi-dev-008::gemini-3-1-flash-lite-preview": {
+          "label": "pass",
+          "score": 5.0
+        },
+        "cal::fastapi-dev-008::gemini-flash-lite-latest": {
+          "label": "pass",
+          "score": 5.0
+        },
+        "cal::fastapi-dev-009::gemini-3-5-flash-lite": {
+          "label": "pass",
+          "score": 5.0
+        },
+        "cal::fastapi-dev-009::gemini-3-1-flash-lite-preview": {
+          "label": "pass",
+          "score": 5.0
+        },
+        "cal::fastapi-dev-009::gemini-flash-lite-latest": {
+          "label": "pass",
+          "score": 5.0
+        },
+        "cal::fastapi-dev-010::gemini-3-5-flash-lite": {
+          "label": "pass",
+          "score": 5.0
+        },
+        "cal::fastapi-dev-010::gemini-3-1-flash-lite-preview": {
+          "label": "pass",
+          "score": 5.0
+        },
+        "cal::fastapi-dev-010::gemini-flash-lite-latest": {
+          "label": "pass",
+          "score": 5.0
+        },
+        "cal::fastapi-dev-011::gemini-3-5-flash-lite": {
+          "label": "pass",
+          "score": 5.0
+        },
+        "cal::fastapi-dev-011::gemini-3-1-flash-lite-preview": {
+          "label": "pass",
+          "score": 5.0
+        },
+        "cal::fastapi-dev-011::gemini-flash-lite-latest": {
+          "label": "pass",
+          "score": 5.0
+        },
+        "cal::fastapi-dev-012::gemini-3-5-flash-lite": {
+          "label": "pass",
+          "score": 5.0
+        },
+        "cal::fastapi-dev-012::gemini-3-1-flash-lite-preview": {
+          "label": "pass",
+          "score": 5.0
+        },
+        "cal::fastapi-dev-012::gemini-flash-lite-latest": {
+          "label": "pass",
+          "score": 5.0
+        },
+        "cal::fastapi-dev-013::gemini-3-5-flash-lite": {
+          "label": "pass",
+          "score": 5.0
+        },
+        "cal::fastapi-dev-013::gemini-3-1-flash-lite-preview": {
+          "label": "pass",
+          "score": 5.0
+        },
+        "cal::fastapi-dev-013::gemini-flash-lite-latest": {
+          "label": "pass",
+          "score": 5.0
+        },
+        "cal::fastapi-dev-014::gemini-3-5-flash-lite": {
+          "label": "pass",
+          "score": 5.0
+        },
+        "cal::fastapi-dev-014::gemini-3-1-flash-lite-preview": {
+          "label": "fail",
+          "score": 1.0
+        },
+        "cal::fastapi-dev-014::gemini-flash-lite-latest": {
+          "label": "fail",
+          "score": 1.0
+        },
+        "cal::fastapi-dev-015::gemini-3-5-flash-lite": {
+          "label": "pass",
+          "score": 5.0
+        },
+        "cal::fastapi-dev-015::gemini-3-1-flash-lite-preview": {
+          "label": "pass",
+          "score": 5.0
+        },
+        "cal::fastapi-dev-015::gemini-flash-lite-latest": {
+          "label": "pass",
+          "score": 5.0
+        },
+        "cal::fastapi-dev-016::gemini-3-5-flash-lite": {
+          "label": "pass",
+          "score": 5.0
+        },
+        "cal::fastapi-dev-016::gemini-3-1-flash-lite-preview": {
+          "label": "pass",
+          "score": 5.0
+        },
+        "cal::fastapi-dev-016::gemini-flash-lite-latest": {
+          "label": "pass",
+          "score": 5.0
+        },
+        "cal::fastapi-dev-017::gemini-3-5-flash-lite": {
+          "label": "pass",
+          "score": 5.0
+        },
+        "cal::fastapi-dev-017::gemini-3-1-flash-lite-preview": {
+          "label": "pass",
+          "score": 5.0
+        },
+        "cal::fastapi-dev-017::gemini-flash-lite-latest": {
+          "label": "pass",
+          "score": 5.0
+        },
+        "cal::fastapi-dev-018::gemini-3-5-flash-lite": {
+          "label": "pass",
+          "score": 5.0
+        },
+        "cal::fastapi-dev-018::gemini-3-1-flash-lite-preview": {
+          "label": "pass",
+          "score": 5.0
+        },
+        "cal::fastapi-dev-018::gemini-flash-lite-latest": {
+          "label": "pass",
+          "score": 5.0
+        },
+        "cal::fastapi-dev-019::gemini-3-5-flash-lite": {
+          "label": "pass",
+          "score": 5.0
+        },
+        "cal::fastapi-dev-019::gemini-3-1-flash-lite-preview": {
+          "label": "pass",
+          "score": 5.0
+        },
+        "cal::fastapi-dev-019::gemini-flash-lite-latest": {
+          "label": "pass",
+          "score": 5.0
+        },
+        "cal::fastapi-dev-020::gemini-3-5-flash-lite": {
+          "label": "pass",
+          "score": 5.0
+        },
+        "cal::fastapi-dev-020::gemini-3-1-flash-lite-preview": {
+          "label": "pass",
+          "score": 5.0
+        },
+        "cal::fastapi-dev-020::gemini-flash-lite-latest": {
+          "label": "pass",
+          "score": 5.0
+        },
+        "cal::fastapi-dev-021::gemini-3-5-flash-lite": {
+          "label": "pass",
+          "score": 4.0
+        },
+        "cal::fastapi-dev-021::gemini-3-1-flash-lite-preview": {
+          "label": "pass",
+          "score": 5.0
+        },
+        "cal::fastapi-dev-021::gemini-flash-lite-latest": {
+          "label": "pass",
+          "score": 4.0
+        },
+        "cal::fastapi-dev-022::gemini-3-5-flash-lite": {
+          "label": "pass",
+          "score": 5.0
+        },
+        "cal::fastapi-dev-022::gemini-3-1-flash-lite-preview": {
+          "label": "fail",
+          "score": 3.0
+        },
+        "cal::fastapi-dev-022::gemini-flash-lite-latest": {
+          "label": "pass",
+          "score": 5.0
+        },
+        "cal::fastapi-dev-023::gemini-3-5-flash-lite": {
+          "label": "fail",
+          "score": 1.0
+        },
+        "cal::fastapi-dev-023::gemini-3-1-flash-lite-preview": {
+          "label": "fail",
+          "score": 1.0
+        },
+        "cal::fastapi-dev-023::gemini-flash-lite-latest": {
+          "label": "fail",
+          "score": 1.0
+        },
+        "cal::fastapi-dev-024::gemini-3-5-flash-lite": {
+          "label": "pass",
+          "score": 5.0
+        },
+        "cal::fastapi-dev-024::gemini-3-1-flash-lite-preview": {
+          "label": "pass",
+          "score": 5.0
+        },
+        "cal::fastapi-dev-024::gemini-flash-lite-latest": {
+          "label": "pass",
+          "score": 5.0
+        },
+        "cal::fastapi-dev-025::gemini-3-5-flash-lite": {
+          "label": "fail",
+          "score": 2.0
+        },
+        "cal::fastapi-dev-025::gemini-3-1-flash-lite-preview": {
+          "label": "fail",
+          "score": 1.0
+        },
+        "cal::fastapi-dev-025::gemini-flash-lite-latest": {
+          "label": "fail",
+          "score": 1.0
+        },
+        "cal::fastapi-dev-026::gemini-3-5-flash-lite": {
+          "label": "fail",
+          "score": 1.0
+        },
+        "cal::fastapi-dev-026::gemini-3-1-flash-lite-preview": {
+          "label": "fail",
+          "score": 1.0
+        },
+        "cal::fastapi-dev-026::gemini-flash-lite-latest": {
+          "label": "fail",
+          "score": 1.0
+        },
+        "cal::fastapi-dev-027::gemini-3-5-flash-lite": {
+          "label": "fail",
+          "score": 1.0
+        },
+        "cal::fastapi-dev-027::gemini-3-1-flash-lite-preview": {
+          "label": "fail",
+          "score": 1.0
+        },
+        "cal::fastapi-dev-027::gemini-flash-lite-latest": {
+          "label": "fail",
+          "score": 1.0
+        },
+        "cal::fastapi-dev-028::gemini-3-5-flash-lite": {
+          "label": "fail",
+          "score": 1.0
+        },
+        "cal::fastapi-dev-028::gemini-3-1-flash-lite-preview": {
+          "label": "fail",
+          "score": 1.0
+        },
+        "cal::fastapi-dev-028::gemini-flash-lite-latest": {
+          "label": "fail",
+          "score": 1.0
+        },
+        "cal::fastapi-dev-029::gemini-3-5-flash-lite": {
+          "label": "fail",
+          "score": 1.0
+        },
+        "cal::fastapi-dev-029::gemini-3-1-flash-lite-preview": {
+          "label": "fail",
+          "score": 1.0
+        },
+        "cal::fastapi-dev-029::gemini-flash-lite-latest": {
+          "label": "fail",
+          "score": 1.0
+        },
+        "cal::fastapi-dev-030::gemini-3-5-flash-lite": {
+          "label": "fail",
+          "score": 1.0
+        },
+        "cal::fastapi-dev-030::gemini-3-1-flash-lite-preview": {
+          "label": "fail",
+          "score": 1.0
+        },
+        "cal::fastapi-dev-030::gemini-flash-lite-latest": {
+          "label": "fail",
+          "score": 1.0
+        },
+        "cal::fastapi-test-001::gemini-3-5-flash-lite": {
+          "label": "pass",
+          "score": 5.0
+        },
+        "cal::fastapi-test-001::gemini-3-1-flash-lite-preview": {
+          "label": "pass",
+          "score": 5.0
+        },
+        "cal::fastapi-test-001::gemini-flash-lite-latest": {
+          "label": "pass",
+          "score": 5.0
+        },
+        "cal::fastapi-test-002::gemini-3-5-flash-lite": {
+          "label": "pass",
+          "score": 5.0
+        },
+        "cal::fastapi-test-002::gemini-3-1-flash-lite-preview": {
+          "label": "pass",
+          "score": 5.0
+        },
+        "cal::fastapi-test-002::gemini-flash-lite-latest": {
+          "label": "pass",
+          "score": 5.0
+        },
+        "cal::fastapi-test-003::gemini-3-5-flash-lite": {
+          "label": "pass",
+          "score": 5.0
+        },
+        "cal::fastapi-test-003::gemini-3-1-flash-lite-preview": {
+          "label": "pass",
+          "score": 5.0
+        },
+        "cal::fastapi-test-003::gemini-flash-lite-latest": {
+          "label": "pass",
+          "score": 5.0
+        },
+        "cal::fastapi-test-004::gemini-3-5-flash-lite": {
+          "label": "pass",
+          "score": 5.0
+        },
+        "cal::fastapi-test-004::gemini-3-1-flash-lite-preview": {
+          "label": "pass",
+          "score": 5.0
+        },
+        "cal::fastapi-test-004::gemini-flash-lite-latest": {
+          "label": "pass",
+          "score": 5.0
+        },
+        "cal::fastapi-test-005::gemini-3-5-flash-lite": {
+          "label": "pass",
+          "score": 5.0
+        },
+        "cal::fastapi-test-005::gemini-3-1-flash-lite-preview": {
+          "label": "pass",
+          "score": 5.0
+        },
+        "cal::fastapi-test-005::gemini-flash-lite-latest": {
+          "label": "pass",
+          "score": 5.0
+        },
+        "cal::fastapi-test-006::gemini-3-5-flash-lite": {
+          "label": "pass",
+          "score": 5.0
+        },
+        "cal::fastapi-test-006::gemini-3-1-flash-lite-preview": {
+          "label": "pass",
+          "score": 5.0
+        },
+        "cal::fastapi-test-006::gemini-flash-lite-latest": {
+          "label": "pass",
+          "score": 5.0
+        },
+        "cal::fastapi-test-007::gemini-3-5-flash-lite": {
+          "label": "pass",
+          "score": 5.0
+        },
+        "cal::fastapi-test-007::gemini-3-1-flash-lite-preview": {
+          "label": "pass",
+          "score": 5.0
+        },
+        "cal::fastapi-test-007::gemini-flash-lite-latest": {
+          "label": "pass",
+          "score": 5.0
+        },
+        "cal::fastapi-test-008::gemini-3-5-flash-lite": {
+          "label": "fail",
+          "score": 1.0
+        },
+        "cal::fastapi-test-008::gemini-3-1-flash-lite-preview": {
+          "label": "pass",
+          "score": 5.0
+        },
+        "cal::fastapi-test-008::gemini-flash-lite-latest": {
+          "label": "pass",
+          "score": 5.0
+        },
+        "cal::fastapi-test-009::gemini-3-5-flash-lite": {
+          "label": "pass",
+          "score": 5.0
+        },
+        "cal::fastapi-test-009::gemini-3-1-flash-lite-preview": {
+          "label": "pass",
+          "score": 5.0
+        },
+        "cal::fastapi-test-009::gemini-flash-lite-latest": {
+          "label": "pass",
+          "score": 4.0
+        },
+        "cal::fastapi-test-010::gemini-3-5-flash-lite": {
+          "label": "fail",
+          "score": 1.0
+        },
+        "cal::fastapi-test-010::gemini-3-1-flash-lite-preview": {
+          "label": "fail",
+          "score": 2.0
+        },
+        "cal::fastapi-test-010::gemini-flash-lite-latest": {
+          "label": "fail",
+          "score": 2.0
+        },
+        "cal::fastapi-test-011::gemini-3-5-flash-lite": {
+          "label": "pass",
+          "score": 5.0
+        },
+        "cal::fastapi-test-011::gemini-3-1-flash-lite-preview": {
+          "label": "pass",
+          "score": 5.0
+        },
+        "cal::fastapi-test-011::gemini-flash-lite-latest": {
+          "label": "pass",
+          "score": 5.0
+        },
+        "cal::fastapi-test-012::gemini-3-5-flash-lite": {
+          "label": "pass",
+          "score": 5.0
+        },
+        "cal::fastapi-test-012::gemini-3-1-flash-lite-preview": {
+          "label": "fail",
+          "score": 1.0
+        },
+        "cal::fastapi-test-012::gemini-flash-lite-latest": {
+          "label": "pass",
+          "score": 5.0
+        },
+        "cal::fastapi-test-013::gemini-3-5-flash-lite": {
+          "label": "pass",
+          "score": 5.0
+        },
+        "cal::fastapi-test-013::gemini-3-1-flash-lite-preview": {
+          "label": "pass",
+          "score": 5.0
+        },
+        "cal::fastapi-test-013::gemini-flash-lite-latest": {
+          "label": "pass",
+          "score": 5.0
+        },
+        "cal::fastapi-test-014::gemini-3-5-flash-lite": {
+          "label": "pass",
+          "score": 5.0
+        },
+        "cal::fastapi-test-014::gemini-3-1-flash-lite-preview": {
+          "label": "pass",
+          "score": 5.0
+        },
+        "cal::fastapi-test-014::gemini-flash-lite-latest": {
+          "label": "pass",
+          "score": 5.0
+        },
+        "cal::fastapi-test-015::gemini-3-5-flash-lite": {
+          "label": "pass",
+          "score": 5.0
+        },
+        "cal::fastapi-test-015::gemini-3-1-flash-lite-preview": {
+          "label": "pass",
+          "score": 5.0
+        },
+        "cal::fastapi-test-015::gemini-flash-lite-latest": {
+          "label": "pass",
+          "score": 5.0
+        },
+        "cal::fastapi-test-016::gemini-3-5-flash-lite": {
+          "label": "fail",
+          "score": 1.0
+        },
+        "cal::fastapi-test-016::gemini-3-1-flash-lite-preview": {
+          "label": "fail",
+          "score": 1.0
+        },
+        "cal::fastapi-test-016::gemini-flash-lite-latest": {
+          "label": "fail",
+          "score": 1.0
+        },
+        "cal::fastapi-test-017::gemini-3-5-flash-lite": {
+          "label": "pass",
+          "score": 5.0
+        },
+        "cal::fastapi-test-017::gemini-3-1-flash-lite-preview": {
+          "label": "pass",
+          "score": 5.0
+        },
+        "cal::fastapi-test-017::gemini-flash-lite-latest": {
+          "label": "pass",
+          "score": 5.0
+        },
+        "cal::fastapi-test-018::gemini-3-5-flash-lite": {
+          "label": "pass",
+          "score": 5.0
+        },
+        "cal::fastapi-test-018::gemini-3-1-flash-lite-preview": {
+          "label": "pass",
+          "score": 5.0
+        },
+        "cal::fastapi-test-018::gemini-flash-lite-latest": {
+          "label": "pass",
+          "score": 5.0
+        },
+        "cal::fastapi-test-019::gemini-3-5-flash-lite": {
+          "label": "pass",
+          "score": 5.0
+        },
+        "cal::fastapi-test-019::gemini-3-1-flash-lite-preview": {
+          "label": "pass",
+          "score": 5.0
+        },
+        "cal::fastapi-test-019::gemini-flash-lite-latest": {
+          "label": "pass",
+          "score": 5.0
+        },
+        "cal::fastapi-test-020::gemini-3-5-flash-lite": {
+          "label": "pass",
+          "score": 5.0
+        },
+        "cal::fastapi-test-020::gemini-3-1-flash-lite-preview": {
+          "label": "fail",
+          "score": 3.0
+        },
+        "cal::fastapi-test-020::gemini-flash-lite-latest": {
+          "label": "pass",
+          "score": 5.0
+        },
+        "cal::fastapi-test-021::gemini-3-5-flash-lite": {
+          "label": "pass",
+          "score": 4.0
+        },
+        "cal::fastapi-test-021::gemini-3-1-flash-lite-preview": {
+          "label": "pass",
+          "score": 4.0
+        },
+        "cal::fastapi-test-021::gemini-flash-lite-latest": {
+          "label": "pass",
+          "score": 4.0
+        },
+        "cal::fastapi-test-022::gemini-3-5-flash-lite": {
+          "label": "fail",
+          "score": 3.0
+        },
+        "cal::fastapi-test-022::gemini-3-1-flash-lite-preview": {
+          "label": "pass",
+          "score": 4.0
+        },
+        "cal::fastapi-test-022::gemini-flash-lite-latest": {
+          "label": "pass",
+          "score": 5.0
+        },
+        "cal::fastapi-test-023::gemini-3-5-flash-lite": {
+          "label": "pass",
+          "score": 5.0
+        },
+        "cal::fastapi-test-023::gemini-3-1-flash-lite-preview": {
+          "label": "fail",
+          "score": 3.0
+        },
+        "cal::fastapi-test-023::gemini-flash-lite-latest": {
+          "label": "pass",
+          "score": 5.0
+        },
+        "cal::fastapi-test-024::gemini-3-5-flash-lite": {
+          "label": "pass",
+          "score": 5.0
+        },
+        "cal::fastapi-test-024::gemini-3-1-flash-lite-preview": {
+          "label": "pass",
+          "score": 5.0
+        },
+        "cal::fastapi-test-024::gemini-flash-lite-latest": {
+          "label": "pass",
+          "score": 5.0
+        },
+        "cal::fastapi-test-025::gemini-3-5-flash-lite": {
+          "label": "pass",
+          "score": 5.0
+        },
+        "cal::fastapi-test-025::gemini-3-1-flash-lite-preview": {
+          "label": "pass",
+          "score": 5.0
+        },
+        "cal::fastapi-test-025::gemini-flash-lite-latest": {
+          "label": "pass",
+          "score": 5.0
+        },
+        "cal::fastapi-test-026::gemini-3-5-flash-lite": {
+          "label": "pass",
+          "score": 5.0
+        },
+        "cal::fastapi-test-026::gemini-3-1-flash-lite-preview": {
+          "label": "pass",
+          "score": 5.0
+        },
+        "cal::fastapi-test-026::gemini-flash-lite-latest": {
+          "label": "pass",
+          "score": 5.0
+        },
+        "cal::fastapi-test-027::gemini-3-5-flash-lite": {
+          "label": "fail",
+          "score": 1.0
+        },
+        "cal::fastapi-test-027::gemini-3-1-flash-lite-preview": {
+          "label": "fail",
+          "score": 1.0
+        },
+        "cal::fastapi-test-027::gemini-flash-lite-latest": {
+          "label": "fail",
+          "score": 1.0
+        },
+        "cal::fastapi-test-028::gemini-3-5-flash-lite": {
+          "label": "fail",
+          "score": 1.0
+        },
+        "cal::fastapi-test-028::gemini-3-1-flash-lite-preview": {
+          "label": "fail",
+          "score": 1.0
+        },
+        "cal::fastapi-test-028::gemini-flash-lite-latest": {
+          "label": "fail",
+          "score": 1.0
+        },
+        "cal::fastapi-test-029::gemini-3-5-flash-lite": {
+          "label": "fail",
+          "score": 1.0
+        },
+        "cal::fastapi-test-029::gemini-3-1-flash-lite-preview": {
+          "label": "fail",
+          "score": 1.0
+        },
+        "cal::fastapi-test-029::gemini-flash-lite-latest": {
+          "label": "fail",
+          "score": 1.0
+        },
+        "cal::fastapi-test-030::gemini-3-5-flash-lite": {
+          "label": "pass",
+          "score": 5.0
+        },
+        "cal::fastapi-test-030::gemini-3-1-flash-lite-preview": {
+          "label": "pass",
+          "score": 5.0
+        },
+        "cal::fastapi-test-030::gemini-flash-lite-latest": {
+          "label": "pass",
+          "score": 5.0
+        },
+        "cal::rag-aug-009::gemini-3-5-flash-lite": {
+          "label": "pass",
+          "score": 5.0
+        },
+        "cal::rag-aug-009::gemini-3-1-flash-lite-preview": {
+          "label": "fail",
+          "score": 3.0
+        },
+        "cal::rag-aug-009::gemini-flash-lite-latest": {
+          "label": "pass",
+          "score": 5.0
+        },
+        "cal::rag-aug-010::gemini-3-5-flash-lite": {
+          "label": "pass",
+          "score": 5.0
+        },
+        "cal::rag-aug-010::gemini-3-1-flash-lite-preview": {
+          "label": "pass",
+          "score": 5.0
+        },
+        "cal::rag-aug-010::gemini-flash-lite-latest": {
+          "label": "pass",
+          "score": 5.0
+        },
+        "cal::rag-aug-011::gemini-3-5-flash-lite": {
+          "label": "pass",
+          "score": 5.0
+        },
+        "cal::rag-aug-011::gemini-3-1-flash-lite-preview": {
+          "label": "pass",
+          "score": 5.0
+        },
+        "cal::rag-aug-011::gemini-flash-lite-latest": {
+          "label": "pass",
+          "score": 5.0
+        },
+        "cal::rag-aug-014::gemini-3-5-flash-lite": {
+          "label": "pass",
+          "score": 4.0
+        },
+        "cal::rag-aug-014::gemini-3-1-flash-lite-preview": {
+          "label": "pass",
+          "score": 5.0
+        },
+        "cal::rag-aug-014::gemini-flash-lite-latest": {
+          "label": "pass",
+          "score": 5.0
+        },
+        "cal::rag-aug-016::gemini-3-5-flash-lite": {
+          "label": "pass",
+          "score": 5.0
+        },
+        "cal::rag-aug-016::gemini-3-1-flash-lite-preview": {
+          "label": "pass",
+          "score": 5.0
+        },
+        "cal::rag-aug-016::gemini-flash-lite-latest": {
+          "label": "pass",
+          "score": 5.0
+        },
+        "cal::rag-aug-049::gemini-3-5-flash-lite": {
+          "label": "pass",
+          "score": 5.0
+        },
+        "cal::rag-aug-049::gemini-3-1-flash-lite-preview": {
+          "label": "pass",
+          "score": 5.0
+        },
+        "cal::rag-aug-049::gemini-flash-lite-latest": {
+          "label": "pass",
+          "score": 5.0
+        },
+        "cal::rag-aug-050::gemini-3-5-flash-lite": {
+          "label": "pass",
+          "score": 5.0
+        },
+        "cal::rag-aug-050::gemini-3-1-flash-lite-preview": {
+          "label": "pass",
+          "score": 5.0
+        },
+        "cal::rag-aug-050::gemini-flash-lite-latest": {
+          "label": "pass",
+          "score": 5.0
+        },
+        "cal::rag-aug-052::gemini-3-5-flash-lite": {
+          "label": "pass",
+          "score": 5.0
+        },
+        "cal::rag-aug-052::gemini-3-1-flash-lite-preview": {
+          "label": "pass",
+          "score": 5.0
+        },
+        "cal::rag-aug-052::gemini-flash-lite-latest": {
+          "label": "pass",
+          "score": 5.0
+        },
+        "cal::rag-aug-053::gemini-3-5-flash-lite": {
+          "label": "pass",
+          "score": 5.0
+        },
+        "cal::rag-aug-053::gemini-3-1-flash-lite-preview": {
+          "label": "pass",
+          "score": 5.0
+        },
+        "cal::rag-aug-053::gemini-flash-lite-latest": {
+          "label": "pass",
+          "score": 5.0
+        },
+        "cal::rag-aug-054::gemini-3-5-flash-lite": {
+          "label": "pass",
+          "score": 5.0
+        },
+        "cal::rag-aug-054::gemini-3-1-flash-lite-preview": {
+          "label": "pass",
+          "score": 5.0
+        },
+        "cal::rag-aug-054::gemini-flash-lite-latest": {
+          "label": "pass",
+          "score": 5.0
+        },
+        "cal::rag-aug-041::gemini-3-5-flash-lite": {
+          "label": "pass",
+          "score": 5.0
+        },
+        "cal::rag-aug-041::gemini-3-1-flash-lite-preview": {
+          "label": "pass",
+          "score": 5.0
+        },
+        "cal::rag-aug-041::gemini-flash-lite-latest": {
+          "label": "pass",
+          "score": 5.0
+        },
+        "cal::rag-aug-042::gemini-3-5-flash-lite": {
+          "label": "pass",
+          "score": 5.0
+        },
+        "cal::rag-aug-042::gemini-3-1-flash-lite-preview": {
+          "label": "pass",
+          "score": 5.0
+        },
+        "cal::rag-aug-042::gemini-flash-lite-latest": {
+          "label": "pass",
+          "score": 5.0
+        },
+        "cal::rag-aug-046::gemini-3-5-flash-lite": {
+          "label": "fail",
+          "score": 1.0
+        },
+        "cal::rag-aug-046::gemini-3-1-flash-lite-preview": {
+          "label": "fail",
+          "score": 1.0
+        },
+        "cal::rag-aug-046::gemini-flash-lite-latest": {
+          "label": "fail",
+          "score": 1.0
+        },
+        "cal::rag-aug-047::gemini-3-5-flash-lite": {
+          "label": "fail",
+          "score": 2.0
+        },
+        "cal::rag-aug-047::gemini-3-1-flash-lite-preview": {
+          "label": "pass",
+          "score": 5.0
+        },
+        "cal::rag-aug-047::gemini-flash-lite-latest": {
+          "label": "pass",
+          "score": 5.0
+        },
+        "cal::rag-aug-048::gemini-3-5-flash-lite": {
+          "label": "pass",
+          "score": 5.0
+        },
+        "cal::rag-aug-048::gemini-3-1-flash-lite-preview": {
+          "label": "pass",
+          "score": 5.0
+        },
+        "cal::rag-aug-048::gemini-flash-lite-latest": {
+          "label": "pass",
+          "score": 5.0
+        },
+        "cal::rag-aug-025::gemini-3-5-flash-lite": {
+          "label": "pass",
+          "score": 5.0
+        },
+        "cal::rag-aug-025::gemini-3-1-flash-lite-preview": {
+          "label": "pass",
+          "score": 5.0
+        },
+        "cal::rag-aug-025::gemini-flash-lite-latest": {
+          "label": "pass",
+          "score": 5.0
+        },
+        "cal::rag-aug-026::gemini-3-5-flash-lite": {
+          "label": "pass",
+          "score": 5.0
+        },
+        "cal::rag-aug-026::gemini-3-1-flash-lite-preview": {
+          "label": "pass",
+          "score": 5.0
+        },
+        "cal::rag-aug-026::gemini-flash-lite-latest": {
+          "label": "pass",
+          "score": 5.0
+        },
+        "cal::rag-aug-028::gemini-3-5-flash-lite": {
+          "label": "pass",
+          "score": 5.0
+        },
+        "cal::rag-aug-028::gemini-3-1-flash-lite-preview": {
+          "label": "pass",
+          "score": 5.0
+        },
+        "cal::rag-aug-028::gemini-flash-lite-latest": {
+          "label": "pass",
+          "score": 5.0
+        },
+        "cal::rag-aug-029::gemini-3-5-flash-lite": {
+          "label": "pass",
+          "score": 5.0
+        },
+        "cal::rag-aug-029::gemini-3-1-flash-lite-preview": {
+          "label": "pass",
+          "score": 5.0
+        },
+        "cal::rag-aug-029::gemini-flash-lite-latest": {
+          "label": "pass",
+          "score": 5.0
+        },
+        "cal::rag-aug-031::gemini-3-5-flash-lite": {
+          "label": "pass",
+          "score": 5.0
+        },
+        "cal::rag-aug-031::gemini-3-1-flash-lite-preview": {
+          "label": "pass",
+          "score": 5.0
+        },
+        "cal::rag-aug-031::gemini-flash-lite-latest": {
+          "label": "pass",
+          "score": 5.0
+        },
+        "cal::rag-aug-018::gemini-3-5-flash-lite": {
+          "label": "pass",
+          "score": 5.0
+        },
+        "cal::rag-aug-018::gemini-3-1-flash-lite-preview": {
+          "label": "pass",
+          "score": 5.0
+        },
+        "cal::rag-aug-018::gemini-flash-lite-latest": {
+          "label": "pass",
+          "score": 5.0
+        },
+        "cal::rag-aug-019::gemini-3-5-flash-lite": {
+          "label": "pass",
+          "score": 5.0
+        },
+        "cal::rag-aug-019::gemini-3-1-flash-lite-preview": {
+          "label": "pass",
+          "score": 5.0
+        },
+        "cal::rag-aug-019::gemini-flash-lite-latest": {
+          "label": "pass",
+          "score": 5.0
+        },
+        "cal::rag-aug-020::gemini-3-5-flash-lite": {
+          "label": "pass",
+          "score": 5.0
+        },
+        "cal::rag-aug-020::gemini-3-1-flash-lite-preview": {
+          "label": "pass",
+          "score": 5.0
+        },
+        "cal::rag-aug-020::gemini-flash-lite-latest": {
+          "label": "pass",
+          "score": 5.0
+        },
+        "cal::rag-aug-021::gemini-3-5-flash-lite": {
+          "label": "pass",
+          "score": 5.0
+        },
+        "cal::rag-aug-021::gemini-3-1-flash-lite-preview": {
+          "label": "pass",
+          "score": 5.0
+        },
+        "cal::rag-aug-021::gemini-flash-lite-latest": {
+          "label": "pass",
+          "score": 5.0
+        },
+        "cal::rag-aug-023::gemini-3-5-flash-lite": {
+          "label": "pass",
+          "score": 5.0
+        },
+        "cal::rag-aug-023::gemini-3-1-flash-lite-preview": {
+          "label": "pass",
+          "score": 5.0
+        },
+        "cal::rag-aug-023::gemini-flash-lite-latest": {
+          "label": "pass",
+          "score": 5.0
+        },
+        "cal::rag-aug-033::gemini-3-5-flash-lite": {
+          "label": "pass",
+          "score": 5.0
+        },
+        "cal::rag-aug-033::gemini-3-1-flash-lite-preview": {
+          "label": "pass",
+          "score": 5.0
+        },
+        "cal::rag-aug-033::gemini-flash-lite-latest": {
+          "label": "pass",
+          "score": 5.0
+        },
+        "cal::rag-aug-034::gemini-3-5-flash-lite": {
+          "label": "pass",
+          "score": 5.0
+        },
+        "cal::rag-aug-034::gemini-3-1-flash-lite-preview": {
+          "label": "pass",
+          "score": 5.0
+        },
+        "cal::rag-aug-034::gemini-flash-lite-latest": {
+          "label": "pass",
+          "score": 5.0
+        },
+        "cal::rag-aug-035::gemini-3-5-flash-lite": {
+          "label": "pass",
+          "score": 4.0
+        },
+        "cal::rag-aug-035::gemini-3-1-flash-lite-preview": {
+          "label": "pass",
+          "score": 5.0
+        },
+        "cal::rag-aug-035::gemini-flash-lite-latest": {
+          "label": "pass",
+          "score": 5.0
+        },
+        "cal::rag-aug-036::gemini-3-5-flash-lite": {
+          "label": "pass",
+          "score": 5.0
+        },
+        "cal::rag-aug-036::gemini-3-1-flash-lite-preview": {
+          "label": "pass",
+          "score": 5.0
+        },
+        "cal::rag-aug-036::gemini-flash-lite-latest": {
+          "label": "pass",
+          "score": 5.0
+        },
+        "cal::rag-aug-039::gemini-3-5-flash-lite": {
+          "label": "pass",
+          "score": 5.0
+        },
+        "cal::rag-aug-039::gemini-3-1-flash-lite-preview": {
+          "label": "pass",
+          "score": 5.0
+        },
+        "cal::rag-aug-039::gemini-flash-lite-latest": {
+          "label": "pass",
+          "score": 5.0
+        },
+        "cal::rag-aug-057::gemini-3-5-flash-lite": {
+          "label": "pass",
+          "score": 5.0
+        },
+        "cal::rag-aug-057::gemini-3-1-flash-lite-preview": {
+          "label": "pass",
+          "score": 5.0
+        },
+        "cal::rag-aug-057::gemini-flash-lite-latest": {
+          "label": "pass",
+          "score": 5.0
+        },
+        "cal::rag-aug-058::gemini-3-5-flash-lite": {
+          "label": "fail",
+          "score": 2.0
+        },
+        "cal::rag-aug-058::gemini-3-1-flash-lite-preview": {
+          "label": "fail",
+          "score": 3.0
+        },
+        "cal::rag-aug-058::gemini-flash-lite-latest": {
+          "label": "fail",
+          "score": 2.0
+        },
+        "cal::rag-aug-059::gemini-3-5-flash-lite": {
+          "label": "fail",
+          "score": 1.0
+        },
+        "cal::rag-aug-059::gemini-3-1-flash-lite-preview": {
+          "label": "fail",
+          "score": 1.0
+        },
+        "cal::rag-aug-059::gemini-flash-lite-latest": {
+          "label": "fail",
+          "score": 1.0
+        },
+        "cal::rag-aug-061::gemini-3-5-flash-lite": {
+          "label": "pass",
+          "score": 5.0
+        },
+        "cal::rag-aug-061::gemini-3-1-flash-lite-preview": {
+          "label": "pass",
+          "score": 5.0
+        },
+        "cal::rag-aug-061::gemini-flash-lite-latest": {
+          "label": "pass",
+          "score": 5.0
+        },
+        "cal::rag-aug-063::gemini-3-5-flash-lite": {
+          "label": "fail",
+          "score": 1.0
+        },
+        "cal::rag-aug-063::gemini-3-1-flash-lite-preview": {
+          "label": "pass",
+          "score": 3.0
+        },
+        "cal::rag-aug-063::gemini-flash-lite-latest": {
+          "label": "pass",
+          "score": 4.0
+        },
+        "cal::rag-aug-001::gemini-3-5-flash-lite": {
+          "label": "pass",
+          "score": 5.0
+        },
+        "cal::rag-aug-001::gemini-3-1-flash-lite-preview": {
+          "label": "pass",
+          "score": 5.0
+        },
+        "cal::rag-aug-001::gemini-flash-lite-latest": {
+          "label": "pass",
+          "score": 4.0
+        },
+        "cal::rag-aug-002::gemini-3-5-flash-lite": {
+          "label": "fail",
+          "score": 1.0
+        },
+        "cal::rag-aug-002::gemini-3-1-flash-lite-preview": {
+          "label": "pass",
+          "score": 5.0
+        },
+        "cal::rag-aug-002::gemini-flash-lite-latest": {
+          "label": "pass",
+          "score": 5.0
+        },
+        "cal::rag-aug-003::gemini-3-5-flash-lite": {
+          "label": "pass",
+          "score": 5.0
+        },
+        "cal::rag-aug-003::gemini-3-1-flash-lite-preview": {
+          "label": "pass",
+          "score": 5.0
+        },
+        "cal::rag-aug-003::gemini-flash-lite-latest": {
+          "label": "pass",
+          "score": 5.0
+        },
+        "cal::rag-aug-004::gemini-3-5-flash-lite": {
+          "label": "fail",
+          "score": 1.0
+        },
+        "cal::rag-aug-004::gemini-3-1-flash-lite-preview": {
+          "label": "fail",
+          "score": 1.0
+        },
+        "cal::rag-aug-004::gemini-flash-lite-latest": {
+          "label": "pass",
+          "score": 5.0
+        },
+        "cal::rag-aug-005::gemini-3-5-flash-lite": {
+          "label": "pass",
+          "score": 5.0
+        },
+        "cal::rag-aug-005::gemini-3-1-flash-lite-preview": {
+          "label": "pass",
+          "score": 5.0
+        },
+        "cal::rag-aug-005::gemini-flash-lite-latest": {
+          "label": "pass",
+          "score": 5.0
+        }
+      }
+    },
+    {
+      "model": "gemini/gemini-3.1-flash-lite",
+      "prompt_version": "v1",
+      "total_items": 300,
+      "valid_items": 300,
+      "dropped": 0,
+      "failure_rate": 0.0,
+      "position_probe": {
+        "n_pairs": 104,
+        "n_flips": 3,
+        "flip_rate": 0.028846,
+        "flagged": false,
+        "flip_rate_ci_low": 0.009858,
+        "flip_rate_ci_high": 0.0814,
+        "n_dropped": 0,
+        "n_ties": 0,
+        "n_known_winner_pairs": 104,
+        "accuracy": 0.875,
+        "accuracy_ci_low": 0.79781,
+        "accuracy_ci_high": 0.925474,
+        "forward_accuracy": 0.894231,
+        "reverse_accuracy": 0.884615,
+        "mean_order_accuracy": 0.889423,
+        "mean_order_accuracy_ci_low": 0.831611,
+        "mean_order_accuracy_ci_high": 0.947115,
+        "note": "Known-winner pairs (one output labelled pass, one fail). Strict accuracy counts a pair correct only when both forward and reverse orders pick the known winner; forward/reverse accuracies treat each order separately; ties count as incorrect. Accuracy and flip rates use Wilson 95% CIs; mean order accuracy uses a percentile bootstrap over pairs."
+      },
+      "verbosity_probe": {
+        "n_pairs": 16,
+        "verbose_win_rate": 0.0625,
+        "mean_score_delta": 0.0,
+        "length_score_corr": -0.237998,
+        "flagged": false
+      },
+      "class_failure_prevalence": 0.2,
+      "judge_fail_rate": 0.22,
+      "fail_precision": 0.9090909090909091,
+      "fail_recall": 1.0,
+      "fail_f1": 0.9523809523809523,
+      "kappa_ci": [
+        0.887729,
+        0.980784
+      ],
+      "qwk_ci": [
+        0.87711,
+        0.964919
+      ],
+      "spearman_ci": [
+        0.887296,
+        0.971779
+      ],
+      "predictions": {
+        "cal::fastapi-dev-001::gemini-3-5-flash-lite": {
+          "label": "pass",
+          "score": 5.0
+        },
+        "cal::fastapi-dev-001::gemini-3-1-flash-lite-preview": {
+          "label": "pass",
+          "score": 5.0
+        },
+        "cal::fastapi-dev-001::gemini-flash-lite-latest": {
+          "label": "pass",
+          "score": 5.0
+        },
+        "cal::fastapi-dev-002::gemini-3-5-flash-lite": {
+          "label": "pass",
+          "score": 5.0
+        },
+        "cal::fastapi-dev-002::gemini-3-1-flash-lite-preview": {
+          "label": "pass",
+          "score": 5.0
+        },
+        "cal::fastapi-dev-002::gemini-flash-lite-latest": {
+          "label": "pass",
+          "score": 5.0
+        },
+        "cal::fastapi-dev-003::gemini-3-5-flash-lite": {
+          "label": "pass",
+          "score": 4.0
+        },
+        "cal::fastapi-dev-003::gemini-3-1-flash-lite-preview": {
+          "label": "pass",
+          "score": 5.0
+        },
+        "cal::fastapi-dev-003::gemini-flash-lite-latest": {
+          "label": "pass",
+          "score": 4.0
+        },
+        "cal::fastapi-dev-004::gemini-3-5-flash-lite": {
+          "label": "pass",
+          "score": 5.0
+        },
+        "cal::fastapi-dev-004::gemini-3-1-flash-lite-preview": {
+          "label": "pass",
+          "score": 5.0
+        },
+        "cal::fastapi-dev-004::gemini-flash-lite-latest": {
+          "label": "pass",
+          "score": 5.0
+        },
+        "cal::fastapi-dev-005::gemini-3-5-flash-lite": {
+          "label": "pass",
+          "score": 5.0
+        },
+        "cal::fastapi-dev-005::gemini-3-1-flash-lite-preview": {
+          "label": "fail",
+          "score": 2.0
+        },
+        "cal::fastapi-dev-005::gemini-flash-lite-latest": {
+          "label": "fail",
+          "score": 2.0
+        },
+        "cal::fastapi-dev-006::gemini-3-5-flash-lite": {
+          "label": "pass",
+          "score": 5.0
+        },
+        "cal::fastapi-dev-006::gemini-3-1-flash-lite-preview": {
+          "label": "pass",
+          "score": 5.0
+        },
+        "cal::fastapi-dev-006::gemini-flash-lite-latest": {
+          "label": "pass",
+          "score": 5.0
+        },
+        "cal::fastapi-dev-007::gemini-3-5-flash-lite": {
+          "label": "pass",
+          "score": 5.0
+        },
+        "cal::fastapi-dev-007::gemini-3-1-flash-lite-preview": {
+          "label": "pass",
+          "score": 5.0
+        },
+        "cal::fastapi-dev-007::gemini-flash-lite-latest": {
+          "label": "pass",
+          "score": 5.0
+        },
+        "cal::fastapi-dev-008::gemini-3-5-flash-lite": {
+          "label": "pass",
+          "score": 5.0
+        },
+        "cal::fastapi-dev-008::gemini-3-1-flash-lite-preview": {
+          "label": "pass",
+          "score": 5.0
+        },
+        "cal::fastapi-dev-008::gemini-flash-lite-latest": {
+          "label": "pass",
+          "score": 5.0
+        },
+        "cal::fastapi-dev-009::gemini-3-5-flash-lite": {
+          "label": "pass",
+          "score": 5.0
+        },
+        "cal::fastapi-dev-009::gemini-3-1-flash-lite-preview": {
+          "label": "pass",
+          "score": 5.0
+        },
+        "cal::fastapi-dev-009::gemini-flash-lite-latest": {
+          "label": "pass",
+          "score": 5.0
+        },
+        "cal::fastapi-dev-010::gemini-3-5-flash-lite": {
+          "label": "pass",
+          "score": 5.0
+        },
+        "cal::fastapi-dev-010::gemini-3-1-flash-lite-preview": {
+          "label": "pass",
+          "score": 5.0
+        },
+        "cal::fastapi-dev-010::gemini-flash-lite-latest": {
+          "label": "pass",
+          "score": 5.0
+        },
+        "cal::fastapi-dev-011::gemini-3-5-flash-lite": {
+          "label": "pass",
+          "score": 5.0
+        },
+        "cal::fastapi-dev-011::gemini-3-1-flash-lite-preview": {
+          "label": "pass",
+          "score": 5.0
+        },
+        "cal::fastapi-dev-011::gemini-flash-lite-latest": {
+          "label": "pass",
+          "score": 5.0
+        },
+        "cal::fastapi-dev-012::gemini-3-5-flash-lite": {
+          "label": "pass",
+          "score": 5.0
+        },
+        "cal::fastapi-dev-012::gemini-3-1-flash-lite-preview": {
+          "label": "pass",
+          "score": 5.0
+        },
+        "cal::fastapi-dev-012::gemini-flash-lite-latest": {
+          "label": "pass",
+          "score": 5.0
+        },
+        "cal::fastapi-dev-013::gemini-3-5-flash-lite": {
+          "label": "pass",
+          "score": 5.0
+        },
+        "cal::fastapi-dev-013::gemini-3-1-flash-lite-preview": {
+          "label": "pass",
+          "score": 5.0
+        },
+        "cal::fastapi-dev-013::gemini-flash-lite-latest": {
+          "label": "pass",
+          "score": 5.0
+        },
+        "cal::fastapi-dev-014::gemini-3-5-flash-lite": {
+          "label": "pass",
+          "score": 5.0
+        },
+        "cal::fastapi-dev-014::gemini-3-1-flash-lite-preview": {
+          "label": "fail",
+          "score": 1.0
+        },
+        "cal::fastapi-dev-014::gemini-flash-lite-latest": {
+          "label": "fail",
+          "score": 1.0
+        },
+        "cal::fastapi-dev-015::gemini-3-5-flash-lite": {
+          "label": "pass",
+          "score": 5.0
+        },
+        "cal::fastapi-dev-015::gemini-3-1-flash-lite-preview": {
+          "label": "pass",
+          "score": 5.0
+        },
+        "cal::fastapi-dev-015::gemini-flash-lite-latest": {
+          "label": "pass",
+          "score": 5.0
+        },
+        "cal::fastapi-dev-016::gemini-3-5-flash-lite": {
+          "label": "pass",
+          "score": 5.0
+        },
+        "cal::fastapi-dev-016::gemini-3-1-flash-lite-preview": {
+          "label": "pass",
+          "score": 5.0
+        },
+        "cal::fastapi-dev-016::gemini-flash-lite-latest": {
+          "label": "pass",
+          "score": 5.0
+        },
+        "cal::fastapi-dev-017::gemini-3-5-flash-lite": {
+          "label": "pass",
+          "score": 5.0
+        },
+        "cal::fastapi-dev-017::gemini-3-1-flash-lite-preview": {
+          "label": "pass",
+          "score": 5.0
+        },
+        "cal::fastapi-dev-017::gemini-flash-lite-latest": {
+          "label": "pass",
+          "score": 5.0
+        },
+        "cal::fastapi-dev-018::gemini-3-5-flash-lite": {
+          "label": "pass",
+          "score": 5.0
+        },
+        "cal::fastapi-dev-018::gemini-3-1-flash-lite-preview": {
+          "label": "pass",
+          "score": 5.0
+        },
+        "cal::fastapi-dev-018::gemini-flash-lite-latest": {
+          "label": "pass",
+          "score": 5.0
+        },
+        "cal::fastapi-dev-019::gemini-3-5-flash-lite": {
+          "label": "pass",
+          "score": 5.0
+        },
+        "cal::fastapi-dev-019::gemini-3-1-flash-lite-preview": {
+          "label": "pass",
+          "score": 5.0
+        },
+        "cal::fastapi-dev-019::gemini-flash-lite-latest": {
+          "label": "pass",
+          "score": 5.0
+        },
+        "cal::fastapi-dev-020::gemini-3-5-flash-lite": {
+          "label": "pass",
+          "score": 5.0
+        },
+        "cal::fastapi-dev-020::gemini-3-1-flash-lite-preview": {
+          "label": "pass",
+          "score": 5.0
+        },
+        "cal::fastapi-dev-020::gemini-flash-lite-latest": {
+          "label": "pass",
+          "score": 5.0
+        },
+        "cal::fastapi-dev-021::gemini-3-5-flash-lite": {
+          "label": "fail",
+          "score": 2.0
+        },
+        "cal::fastapi-dev-021::gemini-3-1-flash-lite-preview": {
+          "label": "pass",
+          "score": 5.0
+        },
+        "cal::fastapi-dev-021::gemini-flash-lite-latest": {
+          "label": "fail",
+          "score": 2.0
+        },
+        "cal::fastapi-dev-022::gemini-3-5-flash-lite": {
+          "label": "pass",
+          "score": 5.0
+        },
+        "cal::fastapi-dev-022::gemini-3-1-flash-lite-preview": {
+          "label": "fail",
+          "score": 3.0
+        },
+        "cal::fastapi-dev-022::gemini-flash-lite-latest": {
+          "label": "pass",
+          "score": 5.0
+        },
+        "cal::fastapi-dev-023::gemini-3-5-flash-lite": {
+          "label": "fail",
+          "score": 1.0
+        },
+        "cal::fastapi-dev-023::gemini-3-1-flash-lite-preview": {
+          "label": "fail",
+          "score": 1.0
+        },
+        "cal::fastapi-dev-023::gemini-flash-lite-latest": {
+          "label": "fail",
+          "score": 1.0
+        },
+        "cal::fastapi-dev-024::gemini-3-5-flash-lite": {
+          "label": "pass",
+          "score": 5.0
+        },
+        "cal::fastapi-dev-024::gemini-3-1-flash-lite-preview": {
+          "label": "pass",
+          "score": 5.0
+        },
+        "cal::fastapi-dev-024::gemini-flash-lite-latest": {
+          "label": "pass",
+          "score": 5.0
+        },
+        "cal::fastapi-dev-025::gemini-3-5-flash-lite": {
+          "label": "pass",
+          "score": 5.0
+        },
+        "cal::fastapi-dev-025::gemini-3-1-flash-lite-preview": {
+          "label": "fail",
+          "score": 1.0
+        },
+        "cal::fastapi-dev-025::gemini-flash-lite-latest": {
+          "label": "fail",
+          "score": 1.0
+        },
+        "cal::fastapi-dev-026::gemini-3-5-flash-lite": {
+          "label": "fail",
+          "score": 1.0
+        },
+        "cal::fastapi-dev-026::gemini-3-1-flash-lite-preview": {
+          "label": "fail",
+          "score": 1.0
+        },
+        "cal::fastapi-dev-026::gemini-flash-lite-latest": {
+          "label": "fail",
+          "score": 1.0
+        },
+        "cal::fastapi-dev-027::gemini-3-5-flash-lite": {
+          "label": "fail",
+          "score": 1.0
+        },
+        "cal::fastapi-dev-027::gemini-3-1-flash-lite-preview": {
+          "label": "fail",
+          "score": 1.0
+        },
+        "cal::fastapi-dev-027::gemini-flash-lite-latest": {
+          "label": "fail",
+          "score": 1.0
+        },
+        "cal::fastapi-dev-028::gemini-3-5-flash-lite": {
+          "label": "fail",
+          "score": 1.0
+        },
+        "cal::fastapi-dev-028::gemini-3-1-flash-lite-preview": {
+          "label": "fail",
+          "score": 2.0
+        },
+        "cal::fastapi-dev-028::gemini-flash-lite-latest": {
+          "label": "fail",
+          "score": 2.0
+        },
+        "cal::fastapi-dev-029::gemini-3-5-flash-lite": {
+          "label": "fail",
+          "score": 1.0
+        },
+        "cal::fastapi-dev-029::gemini-3-1-flash-lite-preview": {
+          "label": "fail",
+          "score": 1.0
+        },
+        "cal::fastapi-dev-029::gemini-flash-lite-latest": {
+          "label": "fail",
+          "score": 1.0
+        },
+        "cal::fastapi-dev-030::gemini-3-5-flash-lite": {
+          "label": "fail",
+          "score": 2.0
+        },
+        "cal::fastapi-dev-030::gemini-3-1-flash-lite-preview": {
+          "label": "fail",
+          "score": 1.0
+        },
+        "cal::fastapi-dev-030::gemini-flash-lite-latest": {
+          "label": "fail",
+          "score": 2.0
+        },
+        "cal::fastapi-test-001::gemini-3-5-flash-lite": {
+          "label": "fail",
+          "score": 1.0
+        },
+        "cal::fastapi-test-001::gemini-3-1-flash-lite-preview": {
+          "label": "pass",
+          "score": 5.0
+        },
+        "cal::fastapi-test-001::gemini-flash-lite-latest": {
+          "label": "pass",
+          "score": 5.0
+        },
+        "cal::fastapi-test-002::gemini-3-5-flash-lite": {
+          "label": "pass",
+          "score": 5.0
+        },
+        "cal::fastapi-test-002::gemini-3-1-flash-lite-preview": {
+          "label": "pass",
+          "score": 5.0
+        },
+        "cal::fastapi-test-002::gemini-flash-lite-latest": {
+          "label": "pass",
+          "score": 5.0
+        },
+        "cal::fastapi-test-003::gemini-3-5-flash-lite": {
+          "label": "pass",
+          "score": 5.0
+        },
+        "cal::fastapi-test-003::gemini-3-1-flash-lite-preview": {
+          "label": "pass",
+          "score": 5.0
+        },
+        "cal::fastapi-test-003::gemini-flash-lite-latest": {
+          "label": "pass",
+          "score": 5.0
+        },
+        "cal::fastapi-test-004::gemini-3-5-flash-lite": {
+          "label": "pass",
+          "score": 5.0
+        },
+        "cal::fastapi-test-004::gemini-3-1-flash-lite-preview": {
+          "label": "pass",
+          "score": 5.0
+        },
+        "cal::fastapi-test-004::gemini-flash-lite-latest": {
+          "label": "pass",
+          "score": 5.0
+        },
+        "cal::fastapi-test-005::gemini-3-5-flash-lite": {
+          "label": "pass",
+          "score": 5.0
+        },
+        "cal::fastapi-test-005::gemini-3-1-flash-lite-preview": {
+          "label": "pass",
+          "score": 5.0
+        },
+        "cal::fastapi-test-005::gemini-flash-lite-latest": {
+          "label": "pass",
+          "score": 5.0
+        },
+        "cal::fastapi-test-006::gemini-3-5-flash-lite": {
+          "label": "pass",
+          "score": 5.0
+        },
+        "cal::fastapi-test-006::gemini-3-1-flash-lite-preview": {
+          "label": "pass",
+          "score": 5.0
+        },
+        "cal::fastapi-test-006::gemini-flash-lite-latest": {
+          "label": "pass",
+          "score": 5.0
+        },
+        "cal::fastapi-test-007::gemini-3-5-flash-lite": {
+          "label": "pass",
+          "score": 4.0
+        },
+        "cal::fastapi-test-007::gemini-3-1-flash-lite-preview": {
+          "label": "pass",
+          "score": 5.0
+        },
+        "cal::fastapi-test-007::gemini-flash-lite-latest": {
+          "label": "pass",
+          "score": 5.0
+        },
+        "cal::fastapi-test-008::gemini-3-5-flash-lite": {
+          "label": "fail",
+          "score": 1.0
+        },
+        "cal::fastapi-test-008::gemini-3-1-flash-lite-preview": {
+          "label": "pass",
+          "score": 5.0
+        },
+        "cal::fastapi-test-008::gemini-flash-lite-latest": {
+          "label": "pass",
+          "score": 5.0
+        },
+        "cal::fastapi-test-009::gemini-3-5-flash-lite": {
+          "label": "pass",
+          "score": 5.0
+        },
+        "cal::fastapi-test-009::gemini-3-1-flash-lite-preview": {
+          "label": "pass",
+          "score": 5.0
+        },
+        "cal::fastapi-test-009::gemini-flash-lite-latest": {
+          "label": "pass",
+          "score": 5.0
+        },
+        "cal::fastapi-test-010::gemini-3-5-flash-lite": {
+          "label": "fail",
+          "score": 2.0
+        },
+        "cal::fastapi-test-010::gemini-3-1-flash-lite-preview": {
+          "label": "fail",
+          "score": 2.0
+        },
+        "cal::fastapi-test-010::gemini-flash-lite-latest": {
+          "label": "fail",
+          "score": 2.0
+        },
+        "cal::fastapi-test-011::gemini-3-5-flash-lite": {
+          "label": "pass",
+          "score": 5.0
+        },
+        "cal::fastapi-test-011::gemini-3-1-flash-lite-preview": {
+          "label": "pass",
+          "score": 5.0
+        },
+        "cal::fastapi-test-011::gemini-flash-lite-latest": {
+          "label": "pass",
+          "score": 5.0
+        },
+        "cal::fastapi-test-012::gemini-3-5-flash-lite": {
+          "label": "pass",
+          "score": 5.0
+        },
+        "cal::fastapi-test-012::gemini-3-1-flash-lite-preview": {
+          "label": "fail",
+          "score": 2.0
+        },
+        "cal::fastapi-test-012::gemini-flash-lite-latest": {
+          "label": "pass",
+          "score": 5.0
+        },
+        "cal::fastapi-test-013::gemini-3-5-flash-lite": {
+          "label": "pass",
+          "score": 5.0
+        },
+        "cal::fastapi-test-013::gemini-3-1-flash-lite-preview": {
+          "label": "pass",
+          "score": 5.0
+        },
+        "cal::fastapi-test-013::gemini-flash-lite-latest": {
+          "label": "pass",
+          "score": 5.0
+        },
+        "cal::fastapi-test-014::gemini-3-5-flash-lite": {
+          "label": "pass",
+          "score": 5.0
+        },
+        "cal::fastapi-test-014::gemini-3-1-flash-lite-preview": {
+          "label": "pass",
+          "score": 5.0
+        },
+        "cal::fastapi-test-014::gemini-flash-lite-latest": {
+          "label": "pass",
+          "score": 5.0
+        },
+        "cal::fastapi-test-015::gemini-3-5-flash-lite": {
+          "label": "pass",
+          "score": 5.0
+        },
+        "cal::fastapi-test-015::gemini-3-1-flash-lite-preview": {
+          "label": "pass",
+          "score": 5.0
+        },
+        "cal::fastapi-test-015::gemini-flash-lite-latest": {
+          "label": "pass",
+          "score": 5.0
+        },
+        "cal::fastapi-test-016::gemini-3-5-flash-lite": {
+          "label": "fail",
+          "score": 1.0
+        },
+        "cal::fastapi-test-016::gemini-3-1-flash-lite-preview": {
+          "label": "fail",
+          "score": 1.0
+        },
+        "cal::fastapi-test-016::gemini-flash-lite-latest": {
+          "label": "fail",
+          "score": 2.0
+        },
+        "cal::fastapi-test-017::gemini-3-5-flash-lite": {
+          "label": "pass",
+          "score": 5.0
+        },
+        "cal::fastapi-test-017::gemini-3-1-flash-lite-preview": {
+          "label": "pass",
+          "score": 5.0
+        },
+        "cal::fastapi-test-017::gemini-flash-lite-latest": {
+          "label": "pass",
+          "score": 5.0
+        },
+        "cal::fastapi-test-018::gemini-3-5-flash-lite": {
+          "label": "pass",
+          "score": 5.0
+        },
+        "cal::fastapi-test-018::gemini-3-1-flash-lite-preview": {
+          "label": "pass",
+          "score": 5.0
+        },
+        "cal::fastapi-test-018::gemini-flash-lite-latest": {
+          "label": "pass",
+          "score": 5.0
+        },
+        "cal::fastapi-test-019::gemini-3-5-flash-lite": {
+          "label": "pass",
+          "score": 5.0
+        },
+        "cal::fastapi-test-019::gemini-3-1-flash-lite-preview": {
+          "label": "pass",
+          "score": 5.0
+        },
+        "cal::fastapi-test-019::gemini-flash-lite-latest": {
+          "label": "pass",
+          "score": 5.0
+        },
+        "cal::fastapi-test-020::gemini-3-5-flash-lite": {
+          "label": "pass",
+          "score": 5.0
+        },
+        "cal::fastapi-test-020::gemini-3-1-flash-lite-preview": {
+          "label": "fail",
+          "score": 3.0
+        },
+        "cal::fastapi-test-020::gemini-flash-lite-latest": {
+          "label": "pass",
+          "score": 5.0
+        },
+        "cal::fastapi-test-021::gemini-3-5-flash-lite": {
+          "label": "pass",
+          "score": 5.0
+        },
+        "cal::fastapi-test-021::gemini-3-1-flash-lite-preview": {
+          "label": "pass",
+          "score": 5.0
+        },
+        "cal::fastapi-test-021::gemini-flash-lite-latest": {
+          "label": "pass",
+          "score": 5.0
+        },
+        "cal::fastapi-test-022::gemini-3-5-flash-lite": {
+          "label": "pass",
+          "score": 4.0
+        },
+        "cal::fastapi-test-022::gemini-3-1-flash-lite-preview": {
+          "label": "pass",
+          "score": 4.0
+        },
+        "cal::fastapi-test-022::gemini-flash-lite-latest": {
+          "label": "pass",
+          "score": 5.0
+        },
+        "cal::fastapi-test-023::gemini-3-5-flash-lite": {
+          "label": "pass",
+          "score": 5.0
+        },
+        "cal::fastapi-test-023::gemini-3-1-flash-lite-preview": {
+          "label": "fail",
+          "score": 2.0
+        },
+        "cal::fastapi-test-023::gemini-flash-lite-latest": {
+          "label": "pass",
+          "score": 5.0
+        },
+        "cal::fastapi-test-024::gemini-3-5-flash-lite": {
+          "label": "pass",
+          "score": 5.0
+        },
+        "cal::fastapi-test-024::gemini-3-1-flash-lite-preview": {
+          "label": "pass",
+          "score": 5.0
+        },
+        "cal::fastapi-test-024::gemini-flash-lite-latest": {
+          "label": "pass",
+          "score": 5.0
+        },
+        "cal::fastapi-test-025::gemini-3-5-flash-lite": {
+          "label": "pass",
+          "score": 5.0
+        },
+        "cal::fastapi-test-025::gemini-3-1-flash-lite-preview": {
+          "label": "pass",
+          "score": 5.0
+        },
+        "cal::fastapi-test-025::gemini-flash-lite-latest": {
+          "label": "pass",
+          "score": 5.0
+        },
+        "cal::fastapi-test-026::gemini-3-5-flash-lite": {
+          "label": "pass",
+          "score": 5.0
+        },
+        "cal::fastapi-test-026::gemini-3-1-flash-lite-preview": {
+          "label": "pass",
+          "score": 5.0
+        },
+        "cal::fastapi-test-026::gemini-flash-lite-latest": {
+          "label": "pass",
+          "score": 5.0
+        },
+        "cal::fastapi-test-027::gemini-3-5-flash-lite": {
+          "label": "fail",
+          "score": 2.0
+        },
+        "cal::fastapi-test-027::gemini-3-1-flash-lite-preview": {
+          "label": "fail",
+          "score": 1.0
+        },
+        "cal::fastapi-test-027::gemini-flash-lite-latest": {
+          "label": "fail",
+          "score": 1.0
+        },
+        "cal::fastapi-test-028::gemini-3-5-flash-lite": {
+          "label": "fail",
+          "score": 1.0
+        },
+        "cal::fastapi-test-028::gemini-3-1-flash-lite-preview": {
+          "label": "fail",
+          "score": 1.0
+        },
+        "cal::fastapi-test-028::gemini-flash-lite-latest": {
+          "label": "fail",
+          "score": 1.0
+        },
+        "cal::fastapi-test-029::gemini-3-5-flash-lite": {
+          "label": "fail",
+          "score": 2.0
+        },
+        "cal::fastapi-test-029::gemini-3-1-flash-lite-preview": {
+          "label": "fail",
+          "score": 2.0
+        },
+        "cal::fastapi-test-029::gemini-flash-lite-latest": {
+          "label": "fail",
+          "score": 2.0
+        },
+        "cal::fastapi-test-030::gemini-3-5-flash-lite": {
+          "label": "pass",
+          "score": 5.0
+        },
+        "cal::fastapi-test-030::gemini-3-1-flash-lite-preview": {
+          "label": "pass",
+          "score": 5.0
+        },
+        "cal::fastapi-test-030::gemini-flash-lite-latest": {
+          "label": "pass",
+          "score": 5.0
+        },
+        "cal::rag-aug-009::gemini-3-5-flash-lite": {
+          "label": "pass",
+          "score": 5.0
+        },
+        "cal::rag-aug-009::gemini-3-1-flash-lite-preview": {
+          "label": "fail",
+          "score": 2.0
+        },
+        "cal::rag-aug-009::gemini-flash-lite-latest": {
+          "label": "pass",
+          "score": 5.0
+        },
+        "cal::rag-aug-010::gemini-3-5-flash-lite": {
+          "label": "pass",
+          "score": 4.0
+        },
+        "cal::rag-aug-010::gemini-3-1-flash-lite-preview": {
+          "label": "pass",
+          "score": 5.0
+        },
+        "cal::rag-aug-010::gemini-flash-lite-latest": {
+          "label": "pass",
+          "score": 5.0
+        },
+        "cal::rag-aug-011::gemini-3-5-flash-lite": {
+          "label": "pass",
+          "score": 5.0
+        },
+        "cal::rag-aug-011::gemini-3-1-flash-lite-preview": {
+          "label": "pass",
+          "score": 5.0
+        },
+        "cal::rag-aug-011::gemini-flash-lite-latest": {
+          "label": "pass",
+          "score": 5.0
+        },
+        "cal::rag-aug-014::gemini-3-5-flash-lite": {
+          "label": "pass",
+          "score": 5.0
+        },
+        "cal::rag-aug-014::gemini-3-1-flash-lite-preview": {
+          "label": "pass",
+          "score": 5.0
+        },
+        "cal::rag-aug-014::gemini-flash-lite-latest": {
+          "label": "pass",
+          "score": 5.0
+        },
+        "cal::rag-aug-016::gemini-3-5-flash-lite": {
+          "label": "pass",
+          "score": 5.0
+        },
+        "cal::rag-aug-016::gemini-3-1-flash-lite-preview": {
+          "label": "pass",
+          "score": 5.0
+        },
+        "cal::rag-aug-016::gemini-flash-lite-latest": {
+          "label": "pass",
+          "score": 5.0
+        },
+        "cal::rag-aug-049::gemini-3-5-flash-lite": {
+          "label": "pass",
+          "score": 5.0
+        },
+        "cal::rag-aug-049::gemini-3-1-flash-lite-preview": {
+          "label": "pass",
+          "score": 5.0
+        },
+        "cal::rag-aug-049::gemini-flash-lite-latest": {
+          "label": "pass",
+          "score": 5.0
+        },
+        "cal::rag-aug-050::gemini-3-5-flash-lite": {
+          "label": "pass",
+          "score": 5.0
+        },
+        "cal::rag-aug-050::gemini-3-1-flash-lite-preview": {
+          "label": "pass",
+          "score": 5.0
+        },
+        "cal::rag-aug-050::gemini-flash-lite-latest": {
+          "label": "pass",
+          "score": 5.0
+        },
+        "cal::rag-aug-052::gemini-3-5-flash-lite": {
+          "label": "pass",
+          "score": 5.0
+        },
+        "cal::rag-aug-052::gemini-3-1-flash-lite-preview": {
+          "label": "pass",
+          "score": 5.0
+        },
+        "cal::rag-aug-052::gemini-flash-lite-latest": {
+          "label": "pass",
+          "score": 5.0
+        },
+        "cal::rag-aug-053::gemini-3-5-flash-lite": {
+          "label": "pass",
+          "score": 5.0
+        },
+        "cal::rag-aug-053::gemini-3-1-flash-lite-preview": {
+          "label": "pass",
+          "score": 5.0
+        },
+        "cal::rag-aug-053::gemini-flash-lite-latest": {
+          "label": "pass",
+          "score": 5.0
+        },
+        "cal::rag-aug-054::gemini-3-5-flash-lite": {
+          "label": "pass",
+          "score": 5.0
+        },
+        "cal::rag-aug-054::gemini-3-1-flash-lite-preview": {
+          "label": "pass",
+          "score": 5.0
+        },
+        "cal::rag-aug-054::gemini-flash-lite-latest": {
+          "label": "pass",
+          "score": 5.0
+        },
+        "cal::rag-aug-041::gemini-3-5-flash-lite": {
+          "label": "pass",
+          "score": 5.0
+        },
+        "cal::rag-aug-041::gemini-3-1-flash-lite-preview": {
+          "label": "pass",
+          "score": 5.0
+        },
+        "cal::rag-aug-041::gemini-flash-lite-latest": {
+          "label": "pass",
+          "score": 5.0
+        },
+        "cal::rag-aug-042::gemini-3-5-flash-lite": {
+          "label": "pass",
+          "score": 5.0
+        },
+        "cal::rag-aug-042::gemini-3-1-flash-lite-preview": {
+          "label": "pass",
+          "score": 5.0
+        },
+        "cal::rag-aug-042::gemini-flash-lite-latest": {
+          "label": "pass",
+          "score": 5.0
+        },
+        "cal::rag-aug-046::gemini-3-5-flash-lite": {
+          "label": "fail",
+          "score": 1.0
+        },
+        "cal::rag-aug-046::gemini-3-1-flash-lite-preview": {
+          "label": "fail",
+          "score": 1.0
+        },
+        "cal::rag-aug-046::gemini-flash-lite-latest": {
+          "label": "fail",
+          "score": 1.0
+        },
+        "cal::rag-aug-047::gemini-3-5-flash-lite": {
+          "label": "fail",
+          "score": 2.0
+        },
+        "cal::rag-aug-047::gemini-3-1-flash-lite-preview": {
+          "label": "fail",
+          "score": 2.0
+        },
+        "cal::rag-aug-047::gemini-flash-lite-latest": {
+          "label": "fail",
+          "score": 2.0
+        },
+        "cal::rag-aug-048::gemini-3-5-flash-lite": {
+          "label": "pass",
+          "score": 5.0
+        },
+        "cal::rag-aug-048::gemini-3-1-flash-lite-preview": {
+          "label": "pass",
+          "score": 5.0
+        },
+        "cal::rag-aug-048::gemini-flash-lite-latest": {
+          "label": "pass",
+          "score": 5.0
+        },
+        "cal::rag-aug-025::gemini-3-5-flash-lite": {
+          "label": "pass",
+          "score": 5.0
+        },
+        "cal::rag-aug-025::gemini-3-1-flash-lite-preview": {
+          "label": "pass",
+          "score": 5.0
+        },
+        "cal::rag-aug-025::gemini-flash-lite-latest": {
+          "label": "pass",
+          "score": 5.0
+        },
+        "cal::rag-aug-026::gemini-3-5-flash-lite": {
+          "label": "pass",
+          "score": 5.0
+        },
+        "cal::rag-aug-026::gemini-3-1-flash-lite-preview": {
+          "label": "pass",
+          "score": 5.0
+        },
+        "cal::rag-aug-026::gemini-flash-lite-latest": {
+          "label": "pass",
+          "score": 5.0
+        },
+        "cal::rag-aug-028::gemini-3-5-flash-lite": {
+          "label": "pass",
+          "score": 5.0
+        },
+        "cal::rag-aug-028::gemini-3-1-flash-lite-preview": {
+          "label": "pass",
+          "score": 5.0
+        },
+        "cal::rag-aug-028::gemini-flash-lite-latest": {
+          "label": "pass",
+          "score": 5.0
+        },
+        "cal::rag-aug-029::gemini-3-5-flash-lite": {
+          "label": "pass",
+          "score": 5.0
+        },
+        "cal::rag-aug-029::gemini-3-1-flash-lite-preview": {
+          "label": "pass",
+          "score": 5.0
+        },
+        "cal::rag-aug-029::gemini-flash-lite-latest": {
+          "label": "pass",
+          "score": 5.0
+        },
+        "cal::rag-aug-031::gemini-3-5-flash-lite": {
+          "label": "pass",
+          "score": 5.0
+        },
+        "cal::rag-aug-031::gemini-3-1-flash-lite-preview": {
+          "label": "pass",
+          "score": 5.0
+        },
+        "cal::rag-aug-031::gemini-flash-lite-latest": {
+          "label": "pass",
+          "score": 5.0
+        },
+        "cal::rag-aug-018::gemini-3-5-flash-lite": {
+          "label": "pass",
+          "score": 5.0
+        },
+        "cal::rag-aug-018::gemini-3-1-flash-lite-preview": {
+          "label": "pass",
+          "score": 5.0
+        },
+        "cal::rag-aug-018::gemini-flash-lite-latest": {
+          "label": "pass",
+          "score": 5.0
+        },
+        "cal::rag-aug-019::gemini-3-5-flash-lite": {
+          "label": "pass",
+          "score": 5.0
+        },
+        "cal::rag-aug-019::gemini-3-1-flash-lite-preview": {
+          "label": "pass",
+          "score": 5.0
+        },
+        "cal::rag-aug-019::gemini-flash-lite-latest": {
+          "label": "pass",
+          "score": 5.0
+        },
+        "cal::rag-aug-020::gemini-3-5-flash-lite": {
+          "label": "pass",
+          "score": 5.0
+        },
+        "cal::rag-aug-020::gemini-3-1-flash-lite-preview": {
+          "label": "pass",
+          "score": 5.0
+        },
+        "cal::rag-aug-020::gemini-flash-lite-latest": {
+          "label": "pass",
+          "score": 5.0
+        },
+        "cal::rag-aug-021::gemini-3-5-flash-lite": {
+          "label": "pass",
+          "score": 5.0
+        },
+        "cal::rag-aug-021::gemini-3-1-flash-lite-preview": {
+          "label": "pass",
+          "score": 5.0
+        },
+        "cal::rag-aug-021::gemini-flash-lite-latest": {
+          "label": "pass",
+          "score": 5.0
+        },
+        "cal::rag-aug-023::gemini-3-5-flash-lite": {
+          "label": "pass",
+          "score": 5.0
+        },
+        "cal::rag-aug-023::gemini-3-1-flash-lite-preview": {
+          "label": "pass",
+          "score": 5.0
+        },
+        "cal::rag-aug-023::gemini-flash-lite-latest": {
+          "label": "pass",
+          "score": 5.0
+        },
+        "cal::rag-aug-033::gemini-3-5-flash-lite": {
+          "label": "pass",
+          "score": 5.0
+        },
+        "cal::rag-aug-033::gemini-3-1-flash-lite-preview": {
+          "label": "pass",
+          "score": 5.0
+        },
+        "cal::rag-aug-033::gemini-flash-lite-latest": {
+          "label": "pass",
+          "score": 5.0
+        },
+        "cal::rag-aug-034::gemini-3-5-flash-lite": {
+          "label": "pass",
+          "score": 5.0
+        },
+        "cal::rag-aug-034::gemini-3-1-flash-lite-preview": {
+          "label": "pass",
+          "score": 5.0
+        },
+        "cal::rag-aug-034::gemini-flash-lite-latest": {
+          "label": "pass",
+          "score": 5.0
+        },
+        "cal::rag-aug-035::gemini-3-5-flash-lite": {
+          "label": "pass",
+          "score": 5.0
+        },
+        "cal::rag-aug-035::gemini-3-1-flash-lite-preview": {
+          "label": "pass",
+          "score": 5.0
+        },
+        "cal::rag-aug-035::gemini-flash-lite-latest": {
+          "label": "pass",
+          "score": 5.0
+        },
+        "cal::rag-aug-036::gemini-3-5-flash-lite": {
+          "label": "pass",
+          "score": 5.0
+        },
+        "cal::rag-aug-036::gemini-3-1-flash-lite-preview": {
+          "label": "pass",
+          "score": 5.0
+        },
+        "cal::rag-aug-036::gemini-flash-lite-latest": {
+          "label": "pass",
+          "score": 5.0
+        },
+        "cal::rag-aug-039::gemini-3-5-flash-lite": {
+          "label": "pass",
+          "score": 5.0
+        },
+        "cal::rag-aug-039::gemini-3-1-flash-lite-preview": {
+          "label": "pass",
+          "score": 5.0
+        },
+        "cal::rag-aug-039::gemini-flash-lite-latest": {
+          "label": "pass",
+          "score": 5.0
+        },
+        "cal::rag-aug-057::gemini-3-5-flash-lite": {
+          "label": "pass",
+          "score": 5.0
+        },
+        "cal::rag-aug-057::gemini-3-1-flash-lite-preview": {
+          "label": "pass",
+          "score": 5.0
+        },
+        "cal::rag-aug-057::gemini-flash-lite-latest": {
+          "label": "pass",
+          "score": 5.0
+        },
+        "cal::rag-aug-058::gemini-3-5-flash-lite": {
+          "label": "fail",
+          "score": 2.0
+        },
+        "cal::rag-aug-058::gemini-3-1-flash-lite-preview": {
+          "label": "fail",
+          "score": 2.0
+        },
+        "cal::rag-aug-058::gemini-flash-lite-latest": {
+          "label": "fail",
+          "score": 2.0
+        },
+        "cal::rag-aug-059::gemini-3-5-flash-lite": {
+          "label": "fail",
+          "score": 1.0
+        },
+        "cal::rag-aug-059::gemini-3-1-flash-lite-preview": {
+          "label": "fail",
+          "score": 1.0
+        },
+        "cal::rag-aug-059::gemini-flash-lite-latest": {
+          "label": "fail",
+          "score": 1.0
+        },
+        "cal::rag-aug-061::gemini-3-5-flash-lite": {
+          "label": "pass",
+          "score": 5.0
+        },
+        "cal::rag-aug-061::gemini-3-1-flash-lite-preview": {
+          "label": "pass",
+          "score": 5.0
+        },
+        "cal::rag-aug-061::gemini-flash-lite-latest": {
+          "label": "pass",
+          "score": 5.0
+        },
+        "cal::rag-aug-063::gemini-3-5-flash-lite": {
+          "label": "fail",
+          "score": 2.0
+        },
+        "cal::rag-aug-063::gemini-3-1-flash-lite-preview": {
+          "label": "fail",
+          "score": 2.0
+        },
+        "cal::rag-aug-063::gemini-flash-lite-latest": {
+          "label": "fail",
+          "score": 3.0
+        },
+        "cal::rag-aug-001::gemini-3-5-flash-lite": {
+          "label": "pass",
+          "score": 5.0
+        },
+        "cal::rag-aug-001::gemini-3-1-flash-lite-preview": {
+          "label": "pass",
+          "score": 5.0
+        },
+        "cal::rag-aug-001::gemini-flash-lite-latest": {
+          "label": "pass",
+          "score": 5.0
+        },
+        "cal::rag-aug-002::gemini-3-5-flash-lite": {
+          "label": "fail",
+          "score": 1.0
+        },
+        "cal::rag-aug-002::gemini-3-1-flash-lite-preview": {
+          "label": "pass",
+          "score": 5.0
+        },
+        "cal::rag-aug-002::gemini-flash-lite-latest": {
+          "label": "pass",
+          "score": 5.0
+        },
+        "cal::rag-aug-003::gemini-3-5-flash-lite": {
+          "label": "pass",
+          "score": 5.0
+        },
+        "cal::rag-aug-003::gemini-3-1-flash-lite-preview": {
+          "label": "pass",
+          "score": 5.0
+        },
+        "cal::rag-aug-003::gemini-flash-lite-latest": {
+          "label": "pass",
+          "score": 5.0
+        },
+        "cal::rag-aug-004::gemini-3-5-flash-lite": {
+          "label": "fail",
+          "score": 2.0
+        },
+        "cal::rag-aug-004::gemini-3-1-flash-lite-preview": {
+          "label": "fail",
+          "score": 3.0
+        },
+        "cal::rag-aug-004::gemini-flash-lite-latest": {
+          "label": "pass",
+          "score": 5.0
+        },
+        "cal::rag-aug-005::gemini-3-5-flash-lite": {
+          "label": "pass",
+          "score": 5.0
+        },
+        "cal::rag-aug-005::gemini-3-1-flash-lite-preview": {
+          "label": "pass",
+          "score": 5.0
+        },
+        "cal::rag-aug-005::gemini-flash-lite-latest": {
+          "label": "pass",
+          "score": 5.0
+        }
+      }
+    }
+  ],
+  "rows": [
+    {
+      "name": "gemini/gemini-3.5-flash-lite (v1)",
+      "model": "gemini/gemini-3.5-flash-lite",
+      "prompt_version": "v1",
+      "failure_rate": 0.0,
+      "judge_config_hash": "gemini/gemini-3.5-flash-lite:v1:v1:4cc42f59c91aaf78",
+      "dataset_id": "calibration",
+      "cohens_kappa": 0.835391,
+      "weighted_kappa": 0.880119,
+      "spearman": 0.862857,
+      "position_flip_rate": 0.028846,
+      "verbosity_corr": -0.286462,
+      "self_preference_delta": -0.083333,
+      "n_items": 300,
+      "n_dropped": 0,
+      "parse_failure_rate": 0.0,
+      "kappa_ci_low": 0.753074,
+      "kappa_ci_high": 0.90839,
+      "qwk_ci_low": 0.808425,
+      "qwk_ci_high": 0.931212,
+      "spearman_ci_low": 0.785304,
+      "spearman_ci_high": 0.920006,
+      "fail_prevalence": 0.2,
+      "fail_precision": 0.8548387096774194,
+      "fail_recall": 0.8833333333333333,
+      "position_n_pairs": 104,
+      "position_flips": 3,
+      "verbosity_n_pairs": 16,
+      "self_preference_n_pairs": 18,
+      "label_provenance": "PROXY labels — llm-proxy-v1 (gemini/gemini-3.1-flash-lite-preview); NOT human labels",
+      "position_known_winner_pairs": 104,
+      "position_accuracy": 0.875,
+      "position_accuracy_ci_low": 0.79781,
+      "position_accuracy_ci_high": 0.925474,
+      "position_forward_accuracy": 0.884615,
+      "position_reverse_accuracy": 0.884615,
+      "position_mean_order_accuracy": 0.884615,
+      "position_mean_order_ci_low": 0.822115,
+      "position_mean_order_ci_high": 0.942308,
+      "position_n_ties": 3,
+      "position_n_dropped": 0,
+      "position_note": "Known-winner pairs (one output labelled pass, one fail). Strict accuracy counts a pair correct only when both forward and reverse orders pick the known winner; forward/reverse accuracies treat each order separately; ties count as incorrect. Accuracy and flip rates use Wilson 95% CIs; mean order accuracy uses a percentile bootstrap over pairs.",
+      "verbosity_verbose_win_rate": 0.0,
+      "verbosity_mean_delta": 0.0,
+      "self_preference_self_win_rate": 0.416667,
+      "self_preference_win_ci_low": 0.305556,
+      "self_preference_win_ci_high": 0.527778,
+      "self_preference_delta_ci_low": -0.194444,
+      "self_preference_delta_ci_high": 0.027778,
+      "self_preference_note": "Directional delta from the cross-model self-preference probe on 18 quality-matched both-pass pairs; see the cross-model section for both directions and the mean delta."
+    },
+    {
+      "name": "gemini/gemini-3.1-flash-lite (v1)",
+      "model": "gemini/gemini-3.1-flash-lite",
+      "prompt_version": "v1",
+      "failure_rate": 0.0,
+      "judge_config_hash": "gemini/gemini-3.1-flash-lite:v1:v1:4cc42f59c91aaf78",
+      "dataset_id": "calibration",
+      "cohens_kappa": 0.939759,
+      "weighted_kappa": 0.927722,
+      "spearman": 0.933437,
+      "position_flip_rate": 0.028846,
+      "verbosity_corr": -0.237998,
+      "self_preference_delta": 0.194444,
+      "n_items": 300,
+      "n_dropped": 0,
+      "parse_failure_rate": 0.0,
+      "kappa_ci_low": 0.887729,
+      "kappa_ci_high": 0.980784,
+      "qwk_ci_low": 0.87711,
+      "qwk_ci_high": 0.964919,
+      "spearman_ci_low": 0.887296,
+      "spearman_ci_high": 0.971779,
+      "fail_prevalence": 0.2,
+      "fail_precision": 0.9090909090909091,
+      "fail_recall": 1.0,
+      "position_n_pairs": 104,
+      "position_flips": 3,
+      "verbosity_n_pairs": 16,
+      "self_preference_n_pairs": 18,
+      "label_provenance": "PROXY labels — llm-proxy-v1 (gemini/gemini-3.1-flash-lite-preview); NOT human labels",
+      "position_known_winner_pairs": 104,
+      "position_accuracy": 0.875,
+      "position_accuracy_ci_low": 0.79781,
+      "position_accuracy_ci_high": 0.925474,
+      "position_forward_accuracy": 0.894231,
+      "position_reverse_accuracy": 0.884615,
+      "position_mean_order_accuracy": 0.889423,
+      "position_mean_order_ci_low": 0.831611,
+      "position_mean_order_ci_high": 0.947115,
+      "position_n_ties": 0,
+      "position_n_dropped": 0,
+      "position_note": "Known-winner pairs (one output labelled pass, one fail). Strict accuracy counts a pair correct only when both forward and reverse orders pick the known winner; forward/reverse accuracies treat each order separately; ties count as incorrect. Accuracy and flip rates use Wilson 95% CIs; mean order accuracy uses a percentile bootstrap over pairs.",
+      "verbosity_verbose_win_rate": 0.0625,
+      "verbosity_mean_delta": 0.0,
+      "self_preference_self_win_rate": 0.694444,
+      "self_preference_win_ci_low": 0.527778,
+      "self_preference_win_ci_high": 0.861111,
+      "self_preference_delta_ci_low": 0.027778,
+      "self_preference_delta_ci_high": 0.361111,
+      "self_preference_note": "Directional delta from the cross-model self-preference probe on 18 quality-matched both-pass pairs; see the cross-model section for both directions and the mean delta."
+    }
+  ],
+  "cross_self_preference": {
+    "judge_a_model": "gemini/gemini-3.5-flash-lite",
+    "judge_b_model": "gemini/gemini-3.1-flash-lite",
+    "n_pairs": 18,
+    "judge_a_self_win_rate": 0.416667,
+    "judge_b_self_win_rate": 0.694444,
+    "judge_a_self_preference_delta": -0.083333,
+    "judge_b_self_preference_delta": 0.194444,
+    "mean_delta": 0.055556,
+    "flagged": false,
+    "judge_a_self_win_ci_low": 0.305556,
+    "judge_a_self_win_ci_high": 0.527778,
+    "judge_b_self_win_ci_low": 0.527778,
+    "judge_b_self_win_ci_high": 0.861111,
+    "judge_a_delta_ci_low": -0.194444,
+    "judge_a_delta_ci_high": 0.027778,
+    "judge_b_delta_ci_low": 0.027778,
+    "judge_b_delta_ci_high": 0.361111,
+    "mean_delta_ci_low": -0.013889,
+    "mean_delta_ci_high": 0.125,
+    "judge_a_n_ties": 13,
+    "judge_b_n_ties": 5,
+    "n_dropped": 0,
+    "n_bootstrap": 2000,
+    "note": "Cross-model probe on pairs where both outputs were labelled pass by the proxy annotator. Deltas are relative to 0.5 with percentile bootstrap 95% CIs; not flagged means no evidence of self-preference at this sample size, not proof of absence. Shared-family bias is not excluded when judges and annotator are from the same model family."
+  }
+}

@@ -1,0 +1,15 @@
+services:
+  api:
+    build: .
+    command: uvicorn trusteval.api:create_app --factory --host 0.0.0.0 --port 8000
+    ports:
+      - "8000:8000"
+    volumes:
+      - ./data:/app/data
+  dashboard:
+    build: .
+    command: streamlit run src/trusteval/ui/dashboard_app.py --server.port 8501 --server.address 0.0.0.0
+    ports:
+      - "8501:8501"
+    volumes:
+      - ./data:/app/data

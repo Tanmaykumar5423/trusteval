@@ -1,0 +1,77 @@
+name: "TrustEval Regression Gate"
+description: "Run statistical regression gate between baseline and candidate TrustEval runs and comment on the PR."
+
+inputs:
+  baseline-run-id:
+    description: "Baseline run ID in the TrustEval SQLite database"
+    required: true
+  candidate-run-id:
+    description: "Candidate run ID in the TrustEval SQLite database"
+    required: true
+  evaluator:
+    description: "Comma-separated evaluator names to gate on (Holm-corrected across them)"
+    required: false
+    default: "exact_match"
+  db-path:
+    description: "Path to trusteval.db"
+    required: false
+    default: "trusteval.db"
+  alpha:
+    description: "Significance threshold"
+    required: false
+    default: "0.05"
+  max-mde:
+    description: "MDE threshold above which an underpowered result is INCONCLUSIVE"
+    required: false
+    default: "0.10"
+  correction:
+    description: "Multiplicity correction: holm or none"
+    required: false
+    default: "holm"
+
+outputs:
+  exit_code:
+    description: "Gate exit code (0 PASS, 1 FAIL, 2 error, 3 INCONCLUSIVE)"
+    value: ${{ steps.gate.outputs.exit_code }}
+
+runs:
+  using: "composite"
+  steps:
+    - name: Run TrustEval gate
+      id: gate
+      shell: bash
+      run: |
+        set +e
+        EVAL_ARGS=()
+        IFS=',' read -ra EVALS <<< "${{ inputs.evaluator }}"
+        for ev in "${EVALS[@]}"; do
+          EVAL_ARGS+=(-e "$ev")
+        done
+        trusteval gate \
+          --baseline "${{ inputs.baseline-run-id }}" \
+          --candidate "${{ inputs.candidate-run-id }}" \
+          "${EVAL_ARGS[@]}" \
+          --db "${{ inputs.db-path }}" \
+          --alpha "${{ inputs.alpha }}" \
+          --max-mde "${{ inputs.max-mde }}" \
+          --correction "${{ inputs.correction }}" \
+          --markdown-out trusteval_gate_comment.md
+        STATUS=$?
+        echo "exit_code=$STATUS" >> "$GITHUB_OUTPUT"
+        exit 0
+    - name: Comment on PR
+      if: github.event_name == 'pull_request'
+      uses: actions/github-script@v7
+      with:
+        script: |
+          const fs = require('fs');
+          const body = fs.readFileSync('trusteval_gate_comment.md', 'utf8');
+          await github.rest.issues.createComment({
+            owner: context.repo.owner,
+            repo: context.repo.repo,
+            issue_number: context.issue.number,
+            body
+          });
+    - name: Enforce gate exit code
+      shell: bash
+      run: exit "${{ steps.gate.outputs.exit_code }}"

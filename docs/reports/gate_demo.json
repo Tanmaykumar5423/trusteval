@@ -1,0 +1,76 @@
+{
+  "dataset": "datasets/rag_fastapi_heldout_test_30.jsonl",
+  "model": "gemini/gemini-3.1-flash-lite",
+  "baseline_run_id": "6a9015bf12fe",
+  "aa_run_id": "6dafc1539943",
+  "degraded_run_id": "a26ae013c6f3",
+  "gate": {
+    "n_resamples": 10000,
+    "correction": "holm",
+    "max_mde": 0.1,
+    "p_value_resolution": 9.999000099990002e-05,
+    "monte_carlo_note": "p-values are paired-permutation Monte Carlo estimates; the smallest attainable raw p-value is 1/(n_resamples+1) = 0.0001, and Holm multiplies by the number of evaluators. Values below 0.001 are displayed as p < 0.001."
+  },
+  "aa": {
+    "decisions": [
+      {
+        "evaluator": "exact_match",
+        "status": "PASS",
+        "reason": "PASS: exact_match delta=+0.0000 (95% CI [+0.0000, +0.0000], p_holm=1.0000 (raw p=1.0000), MDE=0.0000)",
+        "baseline_mean": 0.166667,
+        "candidate_mean": 0.166667,
+        "delta": 0.0,
+        "ci_low": 0.0,
+        "ci_high": 0.0,
+        "p_value": 1.0,
+        "p_value_adjusted": 1.0,
+        "mde_80": 0.0
+      },
+      {
+        "evaluator": "token_f1",
+        "status": "PASS",
+        "reason": "PASS: token_f1 delta=+0.0000 (95% CI [+0.0000, +0.0000], p_holm=1.0000 (raw p=1.0000), MDE=0.0000)",
+        "baseline_mean": 0.719647,
+        "candidate_mean": 0.719647,
+        "delta": 0.0,
+        "ci_low": 0.0,
+        "ci_high": 0.0,
+        "p_value": 1.0,
+        "p_value_adjusted": 1.0,
+        "mde_80": 0.0
+      }
+    ],
+    "overall_status": "PASS"
+  },
+  "degraded": {
+    "decisions": [
+      {
+        "evaluator": "exact_match",
+        "status": "INCONCLUSIVE",
+        "reason": "INCONCLUSIVE: exact_match was underpowered (MDE at 80% power = 0.2007 > threshold 0.1000; delta=-0.1667, 95% CI [-0.3000, -0.0333], p_holm=0.0638 (raw p=0.0638)). A regression this small cannot be ruled out; increase n or reduce variance.",
+        "baseline_mean": 0.166667,
+        "candidate_mean": 0.0,
+        "delta": -0.166667,
+        "ci_low": -0.3,
+        "ci_high": -0.033333,
+        "p_value": 0.063794,
+        "p_value_adjusted": 0.063794,
+        "mde_80": 0.200653
+      },
+      {
+        "evaluator": "token_f1",
+        "status": "FAIL",
+        "reason": "FAIL: token_f1 regressed by -0.4777 (95% CI [-0.5953, -0.3637], p_holm=<0.001 (raw p=<0.001) < 0.05)",
+        "baseline_mean": 0.719647,
+        "candidate_mean": 0.24195,
+        "delta": -0.477697,
+        "ci_low": -0.595344,
+        "ci_high": -0.363745,
+        "p_value": 0.0001,
+        "p_value_adjusted": 0.0002,
+        "mde_80": 0.173435
+      }
+    ],
+    "overall_status": "FAIL"
+  }
+}

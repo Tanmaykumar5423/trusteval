@@ -1,0 +1,28 @@
+# Python & uv
+.venv/
+__pycache__/
+*.py[cod]
+*.egg-info/
+dist/
+build/
+.coverage
+.coverage.*
+htmlcov/
+.pytest_cache/
+.mypy_cache/
+.ruff_cache/
+
+# Secrets & environment
+.env
+.env.*
+!.env.example
+
+# Local SQLite runs and generated artifacts
+# JSONL response caches under data/ are intentionally committed so reports rebuild offline.
+*.db
+*.db-journal
+data/*.db
+pytest_out.txt
+
+# MkDocs build output
+site/

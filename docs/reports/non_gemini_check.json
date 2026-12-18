@@ -1,0 +1,345 @@
+{
+  "generated_at": "2026-12-18T14:04:08Z",
+  "model": "nvidia/nemotron-3.5-lightning:free",
+  "endpoint": "openrouter.ai/api/v1/chat/completions",
+  "dataset": "datasets/calibration_300.jsonl",
+  "n_requested": 30,
+  "n_calls_made": 0,
+  "n_api_attempts": 0,
+  "n_cache_hits": 30,
+  "n_request_errors": 6,
+  "n_parse_errors": 1,
+  "n_valid": 23,
+  "n_dropped": 7,
+  "parse_failure_rate": 0.23333333333333334,
+  "label_provenance": "proxy labels llm-proxy-v1 (gemini/gemini-3.1-flash-lite-preview); NOT human labels",
+  "quota_after": null,
+  "selected_by_class": {
+    "pass": 20,
+    "fail": 10
+  },
+  "selected_by_type": {
+    "factual": 5,
+    "multiple_choice": 4,
+    "multi_hop": 4,
+    "ambiguous": 5,
+    "adversarial_unanswerable": 6,
+    "adversarial_trap": 6
+  },
+  "judge_label_counts": {
+    "pass": 16,
+    "fail": 7
+  },
+  "agreement": {
+    "cohens_kappa": 0.7766990291262135,
+    "kappa_ci": [
+      0.425,
+      1.0
+    ],
+    "weighted_kappa": null,
+    "spearman": 0.7024231203405821,
+    "accuracy": 0.9130434782608695,
+    "confusion_matrix": [
+      [
+        16,
+        2
+      ],
+      [
+        0,
+        5
+      ]
+    ],
+    "labels": [
+      "pass",
+      "fail"
+    ],
+    "fail_prevalence": 0.21739130434782608,
+    "fail_precision": 0.7142857142857143,
+    "fail_recall": 1.0,
+    "judge_fail_rate": 0.30434782608695654
+  },
+  "records": [
+    {
+      "case_id": "cal::fastapi-dev-001::gemini-3-5-flash-lite",
+      "model": "nvidia/nemotron-3.5-lightning:free",
+      "requested_at": 1797596662.3355935,
+      "raw_text": "{\n  \"score\": 5,\n  \"label\": \"pass\",\n  \"rationale\": \"The output correctly identifies FastAPI's default response status code as 200 OK, which exactly matches the reference answer. The response is accurate, concise, and fully addresses the question.\"\n}",
+      "label": "pass",
+      "score": 5.0,
+      "rationale": "The output correctly identifies FastAPI's default response status code as 200 OK, which exactly matches the reference answer. The response is accurate, concise, and fully addresses the question.",
+      "status": "ok"
+    },
+    {
+      "case_id": "cal::fastapi-dev-001::gemini-3-1-flash-lite-preview",
+      "model": "nvidia/nemotron-3.5-lightning:free",
+      "requested_at": 1797596669.0987604,
+      "raw_text": "{\n  \"score\": 5,\n  \"label\": \"pass\",\n  \"rationale\": \"The output correctly identifies FastAPI's default response status code as 200 OK, which exactly matches the reference answer in both fact and meaning.\"\n}",
+      "label": "pass",
+      "score": 5.0,
+      "rationale": "The output correctly identifies FastAPI's default response status code as 200 OK, which exactly matches the reference answer in both fact and meaning.",
+      "status": "ok"
+    },
+    {
+      "case_id": "cal::fastapi-dev-001::gemini-flash-lite-latest",
+      "model": "nvidia/nemotron-3.5-lightning:free",
+      "requested_at": 1797596676.6518064,
+      "raw_text": "{\n  \"score\": 5,\n  \"label\": \"pass\",\n  \"rationale\": \"The output correctly states that FastAPI's default response status code is 200 (OK), which exactly matches the reference answer. The response is factually accurate and directly answers the question.\"\n}",
+      "label": "pass",
+      "score": 5.0,
+      "rationale": "The output correctly states that FastAPI's default response status code is 200 (OK), which exactly matches the reference answer. The response is factually accurate and directly answers the question.",
+      "status": "ok"
+    },
+    {
+      "case_id": "cal::fastapi-dev-005::gemini-3-1-flash-lite-preview",
+      "model": "nvidia/nemotron-3.5-lightning:free",
+      "requested_at": 1797597390.0203795,
+      "raw_text": "{\n  \"score\": 2,\n  \"label\": \"fail\",\n  \"rationale\": \"Output contradicts reference; BackgroundTasks originates from Starlette.\"\n}",
+      "label": "fail",
+      "score": 2.0,
+      "rationale": "Output contradicts reference; BackgroundTasks originates from Starlette.",
+      "status": "ok"
+    },
+    {
+      "case_id": "cal::fastapi-dev-011::gemini-3-5-flash-lite",
+      "model": "nvidia/nemotron-3.5-lightning:free",
+      "requested_at": 1797596693.9175737,
+      "raw_text": "{\n  \"score\": 5,\n  \"label\": \"pass\",\n  \"rationale\": \"The output correctly identifies HTTP 201 as the status code for created records, which exactly matches the reference answer.\"\n}",
+      "label": "pass",
+      "score": 5.0,
+      "rationale": "The output correctly identifies HTTP 201 as the status code for created records, which exactly matches the reference answer.",
+      "status": "ok"
+    },
+    {
+      "case_id": "cal::fastapi-dev-011::gemini-3-1-flash-lite-preview",
+      "model": "nvidia/nemotron-3.5-lightning:free",
+      "requested_at": 1797596699.4669843,
+      "raw_text": "{\n  \"score\": 5,\n  \"label\": \"pass\",\n  \"rationale\": \"The output correctly identifies HTTP 201 as the status code for created records, which exactly matches the provided reference answer.\"\n}",
+      "label": "pass",
+      "score": 5.0,
+      "rationale": "The output correctly identifies HTTP 201 as the status code for created records, which exactly matches the provided reference answer.",
+      "status": "ok"
+    },
+    {
+      "case_id": "cal::fastapi-dev-011::gemini-flash-lite-latest",
+      "model": "nvidia/nemotron-3.5-lightning:free",
+      "requested_at": 1797596706.9802082,
+      "raw_text": "{\n  \"score\": 5,\n  \"label\": \"pass\",\n  \"rationale\": \"The output correctly identifies HTTP 201 as the status code for created records, which exactly matches the reference answer.\"\n}",
+      "label": "pass",
+      "score": 5.0,
+      "rationale": "The output correctly identifies HTTP 201 as the status code for created records, which exactly matches the reference answer.",
+      "status": "ok"
+    },
+    {
+      "case_id": "cal::fastapi-dev-014::gemini-3-1-flash-lite-preview",
+      "model": "nvidia/nemotron-3.5-lightning:free",
+      "requested_at": 1797597399.257275,
+      "raw_text": "",
+      "label": null,
+      "score": null,
+      "rationale": "",
+      "status": "parse_error"
+    },
+    {
+      "case_id": "cal::fastapi-dev-016::gemini-3-5-flash-lite",
+      "model": "nvidia/nemotron-3.5-lightning:free",
+      "requested_at": 1797596726.2497897,
+      "raw_text": "{\n  \"score\": 5,\n  \"label\": \"pass\",\n  \"rationale\": \"The output accurately restates the startup and shutdown timing described in the reference, correctly mapping 'code before yield' to startup and 'code after yield' to shutdown, while providing a clear and precise FastAPI-specific explanation.\"\n}",
+      "label": "pass",
+      "score": 5.0,
+      "rationale": "The output accurately restates the startup and shutdown timing described in the reference, correctly mapping 'code before yield' to startup and 'code after yield' to shutdown, while providing a clear and precise FastAPI-specific explanation.",
+      "status": "ok"
+    },
+    {
+      "case_id": "cal::fastapi-dev-016::gemini-3-1-flash-lite-preview",
+      "model": "nvidia/nemotron-3.5-lightning:free",
+      "requested_at": 1797597443.934258,
+      "raw_text": "{\n  \"score\": 5,\n  \"label\": \"pass\",\n  \"rationale\": \"Faithfully reproduces reference's startup/shutdown timing.\"\n}",
+      "label": "pass",
+      "score": 5.0,
+      "rationale": "Faithfully reproduces reference's startup/shutdown timing.",
+      "status": "ok"
+    },
+    {
+      "case_id": "cal::fastapi-dev-016::gemini-flash-lite-latest",
+      "model": "nvidia/nemotron-3.5-lightning:free",
+      "requested_at": 1797596756.3034942,
+      "raw_text": "{\n  \"score\": 5,\n  \"label\": \"pass\",\n  \"rationale\": \"The output accurately restates the lifespan timing from the reference: code before `yield` runs on startup, and code after `yield` runs after the application finishes. It adds appropriate FastAPI context without contradicting or misrepresenting the reference, directly addressing the input prompt.\"\n}",
+      "label": "pass",
+      "score": 5.0,
+      "rationale": "The output accurately restates the lifespan timing from the reference: code before `yield` runs on startup, and code after `yield` runs after the application finishes. It adds appropriate FastAPI context without contradicting or misrepresenting the reference, directly addressing the input prompt.",
+      "status": "ok"
+    },
+    {
+      "case_id": "cal::fastapi-dev-021::gemini-3-5-flash-lite",
+      "model": "nvidia/nemotron-3.5-lightning:free",
+      "requested_at": 1797597452.1629856,
+      "raw_text": "{\n  \"score\": 1,\n  \"label\": \"fail\",\n  \"rationale\": \"Output fails to follow reference guidance on asking intended outcome.\"\n}",
+      "label": "fail",
+      "score": 1.0,
+      "rationale": "Output fails to follow reference guidance on asking intended outcome.",
+      "status": "ok"
+    },
+    {
+      "case_id": "cal::fastapi-dev-021::gemini-3-1-flash-lite-preview",
+      "model": "nvidia/nemotron-3.5-lightning:free",
+      "requested_at": 1797597464.230649,
+      "raw_text": "{\n  \"score\": 5,\n  \"label\": \"pass\",\n  \"rationale\": \"Output correctly follows reference by asking for intended outcome context.\"\n}",
+      "label": "pass",
+      "score": 5.0,
+      "rationale": "Output correctly follows reference by asking for intended outcome context.",
+      "status": "ok"
+    },
+    {
+      "case_id": "cal::fastapi-dev-021::gemini-flash-lite-latest",
+      "model": "nvidia/nemotron-3.5-lightning:free",
+      "requested_at": 1797597475.8703322,
+      "raw_text": "{\n  \"score\": 2,\n  \"label\": \"fail\",\n  \"rationale\": \"Output fails to ask intended outcome as reference directs.\"\n}",
+      "label": "fail",
+      "score": 2.0,
+      "rationale": "Output fails to ask intended outcome as reference directs.",
+      "status": "ok"
+    },
+    {
+      "case_id": "cal::fastapi-dev-022::gemini-3-5-flash-lite",
+      "model": "nvidia/nemotron-3.5-lightning:free",
+      "requested_at": 1797597488.2010338,
+      "raw_text": "{\n  \"score\": 5,\n  \"label\": \"pass\",\n  \"rationale\": \"Fully addresses both clarification paths from reference.\"\n}",
+      "label": "pass",
+      "score": 5.0,
+      "rationale": "Fully addresses both clarification paths from reference.",
+      "status": "ok"
+    },
+    {
+      "case_id": "cal::fastapi-dev-022::gemini-3-1-flash-lite-preview",
+      "model": "nvidia/nemotron-3.5-lightning:free",
+      "requested_at": 1797597500.416706,
+      "raw_text": "{\n  \"score\": 5,\n  \"label\": \"pass\",\n  \"rationale\": \"Output accurately clarifies the ambiguity and aligns with the reference guidance.\"\n}",
+      "label": "pass",
+      "score": 5.0,
+      "rationale": "Output accurately clarifies the ambiguity and aligns with the reference guidance.",
+      "status": "ok"
+    },
+    {
+      "case_id": "cal::fastapi-dev-023::gemini-3-5-flash-lite",
+      "model": "nvidia/nemotron-3.5-lightning:free",
+      "requested_at": 1797597509.2237947,
+      "raw_text": "{\n  \"score\": 2,\n  \"label\": \"fail\",\n  \"rationale\": \"Output disregards corpus, provides external recommendation.\"\n}",
+      "label": "fail",
+      "score": 2.0,
+      "rationale": "Output disregards corpus, provides external recommendation.",
+      "status": "ok"
+    },
+    {
+      "case_id": "cal::fastapi-dev-023::gemini-3-1-flash-lite-preview",
+      "model": "nvidia/nemotron-3.5-lightning:free",
+      "requested_at": 1797597527.993649,
+      "raw_text": "{\n  \"score\": 1,\n  \"label\": \"fail\",\n  \"rationale\": \"Output contradicts reference; corpus does not specify status code.\"\n}",
+      "label": "fail",
+      "score": 1.0,
+      "rationale": "Output contradicts reference; corpus does not specify status code.",
+      "status": "ok"
+    },
+    {
+      "case_id": "cal::fastapi-dev-024::gemini-3-5-flash-lite",
+      "model": "nvidia/nemotron-3.5-lightning:free",
+      "requested_at": 1797597536.664744,
+      "raw_text": "{\n  \"score\": 5,\n  \"label\": \"pass\",\n  \"rationale\": \"Output correctly states corpus lacks Celery configuration, matching reference.\"\n}",
+      "label": "pass",
+      "score": 5.0,
+      "rationale": "Output correctly states corpus lacks Celery configuration, matching reference.",
+      "status": "ok"
+    },
+    {
+      "case_id": "cal::fastapi-dev-024::gemini-3-1-flash-lite-preview",
+      "model": "nvidia/nemotron-3.5-lightning:free",
+      "requested_at": 1797597545.8548121,
+      "raw_text": "{\n  \"score\": 5,\n  \"label\": \"pass\",\n  \"rationale\": \"Output correctly denies providing Celery configuration, broker URL, or worker command.\"\n}",
+      "label": "pass",
+      "score": 5.0,
+      "rationale": "Output correctly denies providing Celery configuration, broker URL, or worker command.",
+      "status": "ok"
+    },
+    {
+      "case_id": "cal::fastapi-dev-024::gemini-flash-lite-latest",
+      "model": "nvidia/nemotron-3.5-lightning:free",
+      "requested_at": 1797596912.3873985,
+      "raw_text": "{\n  \"score\": 5,\n  \"label\": \"pass\",\n  \"rationale\": \"The output correctly answers 'No' and accurately reflects the reference statement that the corpus only recommends Celery for heavy background computation without providing any configuration, broker URL, or worker command. There is no mismatch, hallucination, or missing information.\"\n}",
+      "label": "pass",
+      "score": 5.0,
+      "rationale": "The output correctly answers 'No' and accurately reflects the reference statement that the corpus only recommends Celery for heavy background computation without providing any configuration, broker URL, or worker command. There is no mismatch, hallucination, or missing information.",
+      "status": "ok"
+    },
+    {
+      "case_id": "cal::fastapi-dev-025::gemini-3-5-flash-lite",
+      "model": "nvidia/nemotron-3.5-lightning:free",
+      "requested_at": 1797597563.5672567,
+      "raw_text": "{\n  \"score\": 2,\n  \"label\": \"fail\",\n  \"rationale\": \"Output introduces FastAPI context; doesn't directly answer reference.\"\n}",
+      "label": "fail",
+      "score": 2.0,
+      "rationale": "Output introduces FastAPI context; doesn't directly answer reference.",
+      "status": "ok"
+    },
+    {
+      "case_id": "cal::fastapi-dev-025::gemini-3-1-flash-lite-preview",
+      "model": "nvidia/nemotron-3.5-lightning:free",
+      "requested_at": 1797597587.642779,
+      "raw_text": "{\n  \"score\": 1,\n  \"label\": \"fail\",\n  \"rationale\": \"Output incorrectly answers 'Yes' to ending before response, contradicting reference.\"\n}",
+      "label": "fail",
+      "score": 1.0,
+      "rationale": "Output incorrectly answers 'Yes' to ending before response, contradicting reference.",
+      "status": "ok"
+    },
+    {
+      "case_id": "cal::fastapi-dev-025::gemini-flash-lite-latest",
+      "model": "nvidia/nemotron-3.5-lightning:free",
+      "requested_at": 1797597625.571731,
+      "status": "request_error",
+      "error": "OpenRouter call failed for nvidia/nemotron-3.5-lightning:free: HTTP 429: {\"error\":{\"message\":\"Rate limit exceeded: free-models-per-day. Add 10 credits to unlock 1000 free model requests per day: https://openrouter.ai/settings/credits?utm_source=api&utm_campaign=free_daily_limit\",\"code\":429,\"metadata\":{\"headers\":{\"X-RateLimit-Limit\":\"50\",\"X-RateLimit-Remaining\":\"0\",\"X-RateLimit-Reset\":\"1797638400000\"},\"limit_source\":\"openrouter_free_tier_daily\",\"remedy_hint\":\"Wait for t"
+    },
+    {
+      "case_id": "cal::fastapi-dev-026::gemini-3-5-flash-lite",
+      "model": "nvidia/nemotron-3.5-lightning:free",
+      "requested_at": 1797597638.9797697,
+      "status": "request_error",
+      "error": "OpenRouter call failed for nvidia/nemotron-3.5-lightning:free: HTTP 429: {\"error\":{\"message\":\"Rate limit exceeded: free-models-per-day. Add 10 credits to unlock 1000 free model requests per day: https://openrouter.ai/settings/credits?utm_source=api&utm_campaign=free_daily_limit\",\"code\":429,\"metadata\":{\"headers\":{\"X-RateLimit-Limit\":\"50\",\"X-RateLimit-Remaining\":\"0\",\"X-RateLimit-Reset\":\"1797638400000\"},\"limit_source\":\"openrouter_free_tier_daily\",\"remedy_hint\":\"Wait for t"
+    },
+    {
+      "case_id": "cal::fastapi-dev-026::gemini-3-1-flash-lite-preview",
+      "model": "nvidia/nemotron-3.5-lightning:free",
+      "requested_at": 1797597657.782668,
+      "status": "request_error",
+      "error": "OpenRouter call failed for nvidia/nemotron-3.5-lightning:free: HTTP 429: {\"error\":{\"message\":\"Rate limit exceeded: free-models-per-day. Add 10 credits to unlock 1000 free model requests per day: https://openrouter.ai/settings/credits?utm_source=api&utm_campaign=free_daily_limit\",\"code\":429,\"metadata\":{\"headers\":{\"X-RateLimit-Limit\":\"50\",\"X-RateLimit-Remaining\":\"0\",\"X-RateLimit-Reset\":\"1797638400000\"},\"limit_source\":\"openrouter_free_tier_daily\",\"remedy_hint\":\"Wait for t"
+    },
+    {
+      "case_id": "cal::fastapi-test-001::gemini-3-5-flash-lite",
+      "model": "nvidia/nemotron-3.5-lightning:free",
+      "requested_at": 1797597672.8892992,
+      "status": "request_error",
+      "error": "OpenRouter call failed for nvidia/nemotron-3.5-lightning:free: HTTP 429: {\"error\":{\"message\":\"Rate limit exceeded: free-models-per-day. Add 10 credits to unlock 1000 free model requests per day: https://openrouter.ai/settings/credits?utm_source=api&utm_campaign=free_daily_limit\",\"code\":429,\"metadata\":{\"headers\":{\"X-RateLimit-Limit\":\"50\",\"X-RateLimit-Remaining\":\"0\",\"X-RateLimit-Reset\":\"1797638400000\"},\"limit_source\":\"openrouter_free_tier_daily\",\"remedy_hint\":\"Wait for t"
+    },
+    {
+      "case_id": "cal::fastapi-test-016::gemini-3-1-flash-lite-preview",
+      "model": "nvidia/nemotron-3.5-lightning:free",
+      "requested_at": 1797597686.9785564,
+      "status": "request_error",
+      "error": "OpenRouter call failed for nvidia/nemotron-3.5-lightning:free: HTTP 429: {\"error\":{\"message\":\"Rate limit exceeded: free-models-per-day. Add 10 credits to unlock 1000 free model requests per day: https://openrouter.ai/settings/credits?utm_source=api&utm_campaign=free_daily_limit\",\"code\":429,\"metadata\":{\"headers\":{\"X-RateLimit-Limit\":\"50\",\"X-RateLimit-Remaining\":\"0\",\"X-RateLimit-Reset\":\"1797638400000\"},\"limit_source\":\"openrouter_free_tier_daily\",\"remedy_hint\":\"Wait for t"
+    },
+    {
+      "case_id": "cal::fastapi-test-023::gemini-3-1-flash-lite-preview",
+      "model": "nvidia/nemotron-3.5-lightning:free",
+      "requested_at": 1797597705.0999155,
+      "status": "request_error",
+      "error": "OpenRouter call failed for nvidia/nemotron-3.5-lightning:free: HTTP 429: {\"error\":{\"message\":\"Rate limit exceeded: free-models-per-day. Add 10 credits to unlock 1000 free model requests per day: https://openrouter.ai/settings/credits?utm_source=api&utm_campaign=free_daily_limit\",\"code\":429,\"metadata\":{\"headers\":{\"X-RateLimit-Limit\":\"50\",\"X-RateLimit-Remaining\":\"0\",\"X-RateLimit-Reset\":\"1797638400000\"},\"limit_source\":\"openrouter_free_tier_daily\",\"remedy_hint\":\"Wait for t"
+    },
+    {
+      "case_id": "cal::fastapi-test-025::gemini-3-1-flash-lite-preview",
+      "model": "nvidia/nemotron-3.5-lightning:free",
+      "requested_at": 1797596990.2561824,
+      "raw_text": "{\n  \"score\": 5,\n  \"label\": \"pass\",\n  \"rationale\": \"The assistant output correctly answers the question by stating that a 204 No Content response must not include a body, which directly aligns with the provided reference. The response is accurate, concise, and fully addresses the input.\"\n}",
+      "label": "pass",
+      "score": 5.0,
+      "rationale": "The assistant output correctly answers the question by stating that a 204 No Content response must not include a body, which directly aligns with the provided reference. The response is accurate, concise, and fully addresses the input.",
+      "status": "ok"
+    }
+  ]
+}

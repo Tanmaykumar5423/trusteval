@@ -1,0 +1,59 @@
+{
+  "generated_at": "2026-12-18T14:13:05Z",
+  "source": "docs/reports/rag_case_study.json",
+  "baseline": "llm_top2",
+  "candidate": "llm_top4",
+  "n_cases": 30,
+  "max_mde": 0.1,
+  "n_resamples": 10000,
+  "seed": 42,
+  "overall_status": "PASS",
+  "decisions": [
+    {
+      "evaluator": "exact_match",
+      "status": "PASS",
+      "reason": "PASS: exact_match delta=+0.0000 (95% CI [+0.0000, +0.0000], p_holm=1.0000 (raw p=1.0000), MDE=0.0000)",
+      "baseline_mean": 0.166667,
+      "candidate_mean": 0.166667,
+      "delta": 0.0,
+      "ci_low": 0.0,
+      "ci_high": 0.0,
+      "p_value": 1.0,
+      "p_value_adjusted": 1.0,
+      "mde_80": 0.0,
+      "n_resamples": 10000,
+      "p_value_floor": 9.999e-05
+    },
+    {
+      "evaluator": "token_f1",
+      "status": "PASS",
+      "reason": "PASS: token_f1 delta=+0.0169 (95% CI [-0.0048, +0.0416], p_holm=0.5621 (raw p=0.1874), MDE=0.0351)",
+      "baseline_mean": 0.702787,
+      "candidate_mean": 0.719647,
+      "delta": 0.01686,
+      "ci_low": -0.004815,
+      "ci_high": 0.041574,
+      "p_value": 0.187381,
+      "p_value_adjusted": 0.562143,
+      "mde_80": 0.035133,
+      "n_resamples": 10000,
+      "p_value_floor": 9.999e-05
+    },
+    {
+      "evaluator": "ndcg_at_k",
+      "status": "PASS",
+      "reason": "PASS: ndcg_at_k delta=+0.0255 (95% CI [+0.0000, +0.0676], p_holm=1.0000 (raw p=0.5075), MDE=0.0539)",
+      "baseline_mean": 0.896426,
+      "candidate_mean": 0.921895,
+      "delta": 0.025469,
+      "ci_low": 0.0,
+      "ci_high": 0.067605,
+      "p_value": 0.507549,
+      "p_value_adjusted": 1.0,
+      "mde_80": 0.053865,
+      "n_resamples": 10000,
+      "p_value_floor": 9.999e-05
+    }
+  ],
+  "markdown": "## TrustEval Regression Gate: **PASS**\n\n| Evaluator | Baseline | Candidate | Delta | 95% CI | p-value | p (Holm) | MDE (80%) | Status |\n| :--- | ---: | ---: | ---: | :---: | ---: | ---: | ---: | :---: |\n| `exact_match` | 0.167 | 0.167 | +0.000 | [+0.000, +0.000] | 1.0000 | 1.0000 | 0.000 | PASS |\n| `token_f1` | 0.703 | 0.720 | +0.017 | [-0.005, +0.042] | 0.1874 | 0.5621 | 0.035 | PASS |\n| `ndcg_at_k` | 0.896 | 0.922 | +0.025 | [+0.000, +0.068] | 0.5075 | 1.0000 | 0.054 | PASS |\n\n_p-values are Holm-adjusted across 3 evaluator test(s) to control the family-wise false-positive rate._\n"
+}

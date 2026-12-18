@@ -1,0 +1,1889 @@
+{
+  "dataset": "datasets/rag_fastapi_heldout_test_30.jsonl",
+  "corpus": "datasets/fastapi_corpus.jsonl",
+  "corpus_docs": 8,
+  "model": "gemini/gemini-3.1-flash-lite",
+  "configs": [
+    {
+      "name": "extractive_top4",
+      "model_id": "rag-extractive-top4",
+      "top_k": 4,
+      "generator": "extractive",
+      "model": null,
+      "run_id": "f87f12d8e6d2",
+      "overall": {
+        "n": 30,
+        "hit_at_k": 1.0,
+        "recall_at_k": 0.983333,
+        "mrr": 0.911111,
+        "ndcg_at_k": 0.921895,
+        "exact_match": 0.0,
+        "token_f1": 0.259216
+      },
+      "by_question_type": {
+        "adversarial_trap": {
+          "n": 3,
+          "hit_at_k": 1.0,
+          "recall_at_k": 1.0,
+          "mrr": 1.0,
+          "ndcg_at_k": 1.0,
+          "exact_match": 0.0,
+          "token_f1": 0.261611
+        },
+        "adversarial_unanswerable": {
+          "n": 5,
+          "hit_at_k": 1.0,
+          "recall_at_k": 0.9,
+          "mrr": 0.666667,
+          "ndcg_at_k": 0.675001,
+          "exact_match": 0.0,
+          "token_f1": 0.20858
+        },
+        "ambiguous": {
+          "n": 2,
+          "hit_at_k": 1.0,
+          "recall_at_k": 1.0,
+          "mrr": 0.5,
+          "ndcg_at_k": 0.640925,
+          "exact_match": 0.0,
+          "token_f1": 0.137879
+        },
+        "factual": {
+          "n": 10,
+          "hit_at_k": 1.0,
+          "recall_at_k": 1.0,
+          "mrr": 1.0,
+          "ndcg_at_k": 1.0,
+          "exact_match": 0.0,
+          "token_f1": 0.261933
+        },
+        "multi_hop": {
+          "n": 5,
+          "hit_at_k": 1.0,
+          "recall_at_k": 1.0,
+          "mrr": 1.0,
+          "ndcg_at_k": 1.0,
+          "exact_match": 0.0,
+          "token_f1": 0.503873
+        },
+        "multiple_choice": {
+          "n": 5,
+          "hit_at_k": 1.0,
+          "recall_at_k": 1.0,
+          "mrr": 1.0,
+          "ndcg_at_k": 1.0,
+          "exact_match": 0.0,
+          "token_f1": 0.106856
+        }
+      },
+      "cases": [
+        {
+          "case_id": "fastapi-test-001",
+          "question_type": "factual",
+          "relevant_doc_ids": [
+            "doc-status-code"
+          ],
+          "retrieved_ids": [
+            "doc-status-code",
+            "doc-lifespan",
+            "doc-change-status",
+            "doc-middleware"
+          ],
+          "hit_at_k": 1.0,
+          "recall_at_k": 1.0,
+          "mrr": 1.0,
+          "ndcg_at_k": 1.0,
+          "exact_match": 0.0,
+          "token_f1": 0.208333
+        },
+        {
+          "case_id": "fastapi-test-002",
+          "question_type": "factual",
+          "relevant_doc_ids": [
+            "doc-status-code"
+          ],
+          "retrieved_ids": [
+            "doc-status-code",
+            "doc-lifespan",
+            "doc-dependencies",
+            "doc-change-status"
+          ],
+          "hit_at_k": 1.0,
+          "recall_at_k": 1.0,
+          "mrr": 1.0,
+          "ndcg_at_k": 1.0,
+          "exact_match": 0.0,
+          "token_f1": 0.133333
+        },
+        {
+          "case_id": "fastapi-test-003",
+          "question_type": "factual",
+          "relevant_doc_ids": [
+            "doc-status-code"
+          ],
+          "retrieved_ids": [
+            "doc-status-code",
+            "doc-lifespan",
+            "doc-dependencies",
+            "doc-change-status"
+          ],
+          "hit_at_k": 1.0,
+          "recall_at_k": 1.0,
+          "mrr": 1.0,
+          "ndcg_at_k": 1.0,
+          "exact_match": 0.0,
+          "token_f1": 0.133333
+        },
+        {
+          "case_id": "fastapi-test-004",
+          "question_type": "factual",
+          "relevant_doc_ids": [
+            "doc-background-tasks"
+          ],
+          "retrieved_ids": [
+            "doc-background-tasks",
+            "doc-status-code",
+            "doc-lifespan",
+            "doc-handling-errors"
+          ],
+          "hit_at_k": 1.0,
+          "recall_at_k": 1.0,
+          "mrr": 1.0,
+          "ndcg_at_k": 1.0,
+          "exact_match": 0.0,
+          "token_f1": 0.315789
+        },
+        {
+          "case_id": "fastapi-test-005",
+          "question_type": "factual",
+          "relevant_doc_ids": [
+            "doc-background-tasks"
+          ],
+          "retrieved_ids": [
+            "doc-background-tasks",
+            "doc-query-list",
+            "doc-handling-errors",
+            "doc-dependencies"
+          ],
+          "hit_at_k": 1.0,
+          "recall_at_k": 1.0,
+          "mrr": 1.0,
+          "ndcg_at_k": 1.0,
+          "exact_match": 0.0,
+          "token_f1": 0.25641
+        },
+        {
+          "case_id": "fastapi-test-006",
+          "question_type": "factual",
+          "relevant_doc_ids": [
+            "doc-lifespan"
+          ],
+          "retrieved_ids": [
+            "doc-lifespan",
+            "doc-handling-errors",
+            "doc-dependencies",
+            "doc-status-code"
+          ],
+          "hit_at_k": 1.0,
+          "recall_at_k": 1.0,
+          "mrr": 1.0,
+          "ndcg_at_k": 1.0,
+          "exact_match": 0.0,
+          "token_f1": 0.526316
+        },
+        {
+          "case_id": "fastapi-test-007",
+          "question_type": "factual",
+          "relevant_doc_ids": [
+            "doc-handling-errors"
+          ],
+          "retrieved_ids": [
+            "doc-handling-errors",
+            "doc-middleware",
+            "doc-lifespan",
+            "doc-dependencies"
+          ],
+          "hit_at_k": 1.0,
+          "recall_at_k": 1.0,
+          "mrr": 1.0,
+          "ndcg_at_k": 1.0,
+          "exact_match": 0.0,
+          "token_f1": 0.352941
+        },
+        {
+          "case_id": "fastapi-test-008",
+          "question_type": "factual",
+          "relevant_doc_ids": [
+            "doc-middleware"
+          ],
+          "retrieved_ids": [
+            "doc-middleware",
+            "doc-dependencies",
+            "doc-lifespan",
+            "doc-handling-errors"
+          ],
+          "hit_at_k": 1.0,
+          "recall_at_k": 1.0,
+          "mrr": 1.0,
+          "ndcg_at_k": 1.0,
+          "exact_match": 0.0,
+          "token_f1": 0.222222
+        },
+        {
+          "case_id": "fastapi-test-009",
+          "question_type": "factual",
+          "relevant_doc_ids": [
+            "doc-dependencies"
+          ],
+          "retrieved_ids": [
+            "doc-dependencies",
+            "doc-lifespan",
+            "doc-query-list",
+            "doc-middleware"
+          ],
+          "hit_at_k": 1.0,
+          "recall_at_k": 1.0,
+          "mrr": 1.0,
+          "ndcg_at_k": 1.0,
+          "exact_match": 0.0,
+          "token_f1": 0.238095
+        },
+        {
+          "case_id": "fastapi-test-010",
+          "question_type": "factual",
+          "relevant_doc_ids": [
+            "doc-change-status"
+          ],
+          "retrieved_ids": [
+            "doc-change-status",
+            "doc-middleware",
+            "doc-dependencies",
+            "doc-background-tasks"
+          ],
+          "hit_at_k": 1.0,
+          "recall_at_k": 1.0,
+          "mrr": 1.0,
+          "ndcg_at_k": 1.0,
+          "exact_match": 0.0,
+          "token_f1": 0.232558
+        },
+        {
+          "case_id": "fastapi-test-011",
+          "question_type": "multiple_choice",
+          "relevant_doc_ids": [
+            "doc-status-code"
+          ],
+          "retrieved_ids": [
+            "doc-status-code",
+            "doc-dependencies",
+            "doc-change-status",
+            "doc-middleware"
+          ],
+          "hit_at_k": 1.0,
+          "recall_at_k": 1.0,
+          "mrr": 1.0,
+          "ndcg_at_k": 1.0,
+          "exact_match": 0.0,
+          "token_f1": 0.045455
+        },
+        {
+          "case_id": "fastapi-test-012",
+          "question_type": "multiple_choice",
+          "relevant_doc_ids": [
+            "doc-background-tasks"
+          ],
+          "retrieved_ids": [
+            "doc-background-tasks",
+            "doc-query-list",
+            "doc-status-code",
+            "doc-change-status"
+          ],
+          "hit_at_k": 1.0,
+          "recall_at_k": 1.0,
+          "mrr": 1.0,
+          "ndcg_at_k": 1.0,
+          "exact_match": 0.0,
+          "token_f1": 0.058824
+        },
+        {
+          "case_id": "fastapi-test-013",
+          "question_type": "multiple_choice",
+          "relevant_doc_ids": [
+            "doc-query-list"
+          ],
+          "retrieved_ids": [
+            "doc-query-list",
+            "doc-dependencies",
+            "doc-status-code",
+            "doc-lifespan"
+          ],
+          "hit_at_k": 1.0,
+          "recall_at_k": 1.0,
+          "mrr": 1.0,
+          "ndcg_at_k": 1.0,
+          "exact_match": 0.0,
+          "token_f1": 0.08
+        },
+        {
+          "case_id": "fastapi-test-014",
+          "question_type": "multiple_choice",
+          "relevant_doc_ids": [
+            "doc-dependencies"
+          ],
+          "retrieved_ids": [
+            "doc-dependencies",
+            "doc-change-status",
+            "doc-query-list",
+            "doc-middleware"
+          ],
+          "hit_at_k": 1.0,
+          "recall_at_k": 1.0,
+          "mrr": 1.0,
+          "ndcg_at_k": 1.0,
+          "exact_match": 0.0,
+          "token_f1": 0.1
+        },
+        {
+          "case_id": "fastapi-test-015",
+          "question_type": "multiple_choice",
+          "relevant_doc_ids": [
+            "doc-handling-errors"
+          ],
+          "retrieved_ids": [
+            "doc-handling-errors",
+            "doc-dependencies",
+            "doc-status-code",
+            "doc-middleware"
+          ],
+          "hit_at_k": 1.0,
+          "recall_at_k": 1.0,
+          "mrr": 1.0,
+          "ndcg_at_k": 1.0,
+          "exact_match": 0.0,
+          "token_f1": 0.25
+        },
+        {
+          "case_id": "fastapi-test-016",
+          "question_type": "multi_hop",
+          "relevant_doc_ids": [
+            "doc-dependencies"
+          ],
+          "retrieved_ids": [
+            "doc-dependencies",
+            "doc-middleware",
+            "doc-query-list",
+            "doc-change-status"
+          ],
+          "hit_at_k": 1.0,
+          "recall_at_k": 1.0,
+          "mrr": 1.0,
+          "ndcg_at_k": 1.0,
+          "exact_match": 0.0,
+          "token_f1": 0.603774
+        },
+        {
+          "case_id": "fastapi-test-017",
+          "question_type": "multi_hop",
+          "relevant_doc_ids": [
+            "doc-change-status"
+          ],
+          "retrieved_ids": [
+            "doc-change-status",
+            "doc-status-code",
+            "doc-middleware",
+            "doc-lifespan"
+          ],
+          "hit_at_k": 1.0,
+          "recall_at_k": 1.0,
+          "mrr": 1.0,
+          "ndcg_at_k": 1.0,
+          "exact_match": 0.0,
+          "token_f1": 0.347826
+        },
+        {
+          "case_id": "fastapi-test-018",
+          "question_type": "multi_hop",
+          "relevant_doc_ids": [
+            "doc-middleware"
+          ],
+          "retrieved_ids": [
+            "doc-middleware",
+            "doc-handling-errors",
+            "doc-query-list",
+            "doc-dependencies"
+          ],
+          "hit_at_k": 1.0,
+          "recall_at_k": 1.0,
+          "mrr": 1.0,
+          "ndcg_at_k": 1.0,
+          "exact_match": 0.0,
+          "token_f1": 0.470588
+        },
+        {
+          "case_id": "fastapi-test-019",
+          "question_type": "multi_hop",
+          "relevant_doc_ids": [
+            "doc-background-tasks"
+          ],
+          "retrieved_ids": [
+            "doc-background-tasks",
+            "doc-middleware",
+            "doc-handling-errors",
+            "doc-status-code"
+          ],
+          "hit_at_k": 1.0,
+          "recall_at_k": 1.0,
+          "mrr": 1.0,
+          "ndcg_at_k": 1.0,
+          "exact_match": 0.0,
+          "token_f1": 0.545455
+        },
+        {
+          "case_id": "fastapi-test-020",
+          "question_type": "multi_hop",
+          "relevant_doc_ids": [
+            "doc-change-status"
+          ],
+          "retrieved_ids": [
+            "doc-change-status",
+            "doc-middleware",
+            "doc-handling-errors",
+            "doc-dependencies"
+          ],
+          "hit_at_k": 1.0,
+          "recall_at_k": 1.0,
+          "mrr": 1.0,
+          "ndcg_at_k": 1.0,
+          "exact_match": 0.0,
+          "token_f1": 0.551724
+        },
+        {
+          "case_id": "fastapi-test-021",
+          "question_type": "ambiguous",
+          "relevant_doc_ids": [
+            "doc-change-status",
+            "doc-status-code"
+          ],
+          "retrieved_ids": [
+            "doc-lifespan",
+            "doc-status-code",
+            "doc-dependencies",
+            "doc-change-status"
+          ],
+          "hit_at_k": 1.0,
+          "recall_at_k": 1.0,
+          "mrr": 0.5,
+          "ndcg_at_k": 0.6509209298071326,
+          "exact_match": 0.0,
+          "token_f1": 0.109091
+        },
+        {
+          "case_id": "fastapi-test-022",
+          "question_type": "ambiguous",
+          "relevant_doc_ids": [
+            "doc-lifespan"
+          ],
+          "retrieved_ids": [
+            "doc-middleware",
+            "doc-lifespan",
+            "doc-handling-errors",
+            "doc-background-tasks"
+          ],
+          "hit_at_k": 1.0,
+          "recall_at_k": 1.0,
+          "mrr": 0.5,
+          "ndcg_at_k": 0.6309297535714575,
+          "exact_match": 0.0,
+          "token_f1": 0.166667
+        },
+        {
+          "case_id": "fastapi-test-023",
+          "question_type": "adversarial_unanswerable",
+          "relevant_doc_ids": [
+            "doc-background-tasks",
+            "doc-status-code"
+          ],
+          "retrieved_ids": [
+            "doc-background-tasks",
+            "doc-middleware",
+            "doc-handling-errors",
+            "doc-dependencies"
+          ],
+          "hit_at_k": 1.0,
+          "recall_at_k": 0.5,
+          "mrr": 1.0,
+          "ndcg_at_k": 0.6131471927654584,
+          "exact_match": 0.0,
+          "token_f1": 0.095238
+        },
+        {
+          "case_id": "fastapi-test-024",
+          "question_type": "adversarial_unanswerable",
+          "relevant_doc_ids": [
+            "doc-handling-errors"
+          ],
+          "retrieved_ids": [
+            "doc-handling-errors",
+            "doc-middleware",
+            "doc-query-list",
+            "doc-lifespan"
+          ],
+          "hit_at_k": 1.0,
+          "recall_at_k": 1.0,
+          "mrr": 1.0,
+          "ndcg_at_k": 1.0,
+          "exact_match": 0.0,
+          "token_f1": 0.681818
+        },
+        {
+          "case_id": "fastapi-test-025",
+          "question_type": "adversarial_trap",
+          "relevant_doc_ids": [
+            "doc-status-code"
+          ],
+          "retrieved_ids": [
+            "doc-status-code",
+            "doc-query-list",
+            "doc-handling-errors",
+            "doc-dependencies"
+          ],
+          "hit_at_k": 1.0,
+          "recall_at_k": 1.0,
+          "mrr": 1.0,
+          "ndcg_at_k": 1.0,
+          "exact_match": 0.0,
+          "token_f1": 0.346154
+        },
+        {
+          "case_id": "fastapi-test-026",
+          "question_type": "adversarial_trap",
+          "relevant_doc_ids": [
+            "doc-background-tasks"
+          ],
+          "retrieved_ids": [
+            "doc-background-tasks",
+            "doc-dependencies",
+            "doc-middleware",
+            "doc-lifespan"
+          ],
+          "hit_at_k": 1.0,
+          "recall_at_k": 1.0,
+          "mrr": 1.0,
+          "ndcg_at_k": 1.0,
+          "exact_match": 0.0,
+          "token_f1": 0.25
+        },
+        {
+          "case_id": "fastapi-test-027",
+          "question_type": "adversarial_unanswerable",
+          "relevant_doc_ids": [
+            "doc-middleware"
+          ],
+          "retrieved_ids": [
+            "doc-background-tasks",
+            "doc-middleware",
+            "doc-dependencies",
+            "doc-status-code"
+          ],
+          "hit_at_k": 1.0,
+          "recall_at_k": 1.0,
+          "mrr": 0.5,
+          "ndcg_at_k": 0.6309297535714575,
+          "exact_match": 0.0,
+          "token_f1": 0.095238
+        },
+        {
+          "case_id": "fastapi-test-028",
+          "question_type": "adversarial_unanswerable",
+          "relevant_doc_ids": [
+            "doc-dependencies"
+          ],
+          "retrieved_ids": [
+            "doc-query-list",
+            "doc-change-status",
+            "doc-dependencies",
+            "doc-middleware"
+          ],
+          "hit_at_k": 1.0,
+          "recall_at_k": 1.0,
+          "mrr": 0.3333333333333333,
+          "ndcg_at_k": 0.5,
+          "exact_match": 0.0,
+          "token_f1": 0.0625
+        },
+        {
+          "case_id": "fastapi-test-029",
+          "question_type": "adversarial_unanswerable",
+          "relevant_doc_ids": [
+            "doc-status-code"
+          ],
+          "retrieved_ids": [
+            "doc-handling-errors",
+            "doc-status-code",
+            "doc-change-status",
+            "doc-lifespan"
+          ],
+          "hit_at_k": 1.0,
+          "recall_at_k": 1.0,
+          "mrr": 0.5,
+          "ndcg_at_k": 0.6309297535714575,
+          "exact_match": 0.0,
+          "token_f1": 0.108108
+        },
+        {
+          "case_id": "fastapi-test-030",
+          "question_type": "adversarial_trap",
+          "relevant_doc_ids": [
+            "doc-dependencies"
+          ],
+          "retrieved_ids": [
+            "doc-dependencies",
+            "doc-middleware",
+            "doc-change-status",
+            "doc-lifespan"
+          ],
+          "hit_at_k": 1.0,
+          "recall_at_k": 1.0,
+          "mrr": 1.0,
+          "ndcg_at_k": 1.0,
+          "exact_match": 0.0,
+          "token_f1": 0.188679
+        }
+      ]
+    },
+    {
+      "name": "llm_top2",
+      "model_id": "rag-gemini-3-1-flash-lite-top2",
+      "top_k": 2,
+      "generator": "llm",
+      "model": "gemini/gemini-3.1-flash-lite",
+      "run_id": "25f71e97af22",
+      "overall": {
+        "n": 30,
+        "hit_at_k": 0.966667,
+        "recall_at_k": 0.933333,
+        "mrr": 0.9,
+        "ndcg_at_k": 0.896426,
+        "exact_match": 0.166667,
+        "token_f1": 0.702787
+      },
+      "by_question_type": {
+        "adversarial_trap": {
+          "n": 3,
+          "hit_at_k": 1.0,
+          "recall_at_k": 1.0,
+          "mrr": 1.0,
+          "ndcg_at_k": 1.0,
+          "exact_match": 0.0,
+          "token_f1": 0.63808
+        },
+        "adversarial_unanswerable": {
+          "n": 5,
+          "hit_at_k": 0.8,
+          "recall_at_k": 0.7,
+          "mrr": 0.6,
+          "ndcg_at_k": 0.575001,
+          "exact_match": 0.0,
+          "token_f1": 0.506852
+        },
+        "ambiguous": {
+          "n": 2,
+          "hit_at_k": 1.0,
+          "recall_at_k": 0.75,
+          "mrr": 0.5,
+          "ndcg_at_k": 0.508891,
+          "exact_match": 0.0,
+          "token_f1": 0.203921
+        },
+        "factual": {
+          "n": 10,
+          "hit_at_k": 1.0,
+          "recall_at_k": 1.0,
+          "mrr": 1.0,
+          "ndcg_at_k": 1.0,
+          "exact_match": 0.4,
+          "token_f1": 0.78147
+        },
+        "multi_hop": {
+          "n": 5,
+          "hit_at_k": 1.0,
+          "recall_at_k": 1.0,
+          "mrr": 1.0,
+          "ndcg_at_k": 1.0,
+          "exact_match": 0.2,
+          "token_f1": 0.755845
+        },
+        "multiple_choice": {
+          "n": 5,
+          "hit_at_k": 1.0,
+          "recall_at_k": 1.0,
+          "mrr": 1.0,
+          "ndcg_at_k": 1.0,
+          "exact_match": 0.0,
+          "token_f1": 0.926667
+        }
+      },
+      "cases": [
+        {
+          "case_id": "fastapi-test-001",
+          "question_type": "factual",
+          "relevant_doc_ids": [
+            "doc-status-code"
+          ],
+          "retrieved_ids": [
+            "doc-status-code",
+            "doc-lifespan"
+          ],
+          "hit_at_k": 1.0,
+          "recall_at_k": 1.0,
+          "mrr": 1.0,
+          "ndcg_at_k": 1.0,
+          "exact_match": 0.0,
+          "token_f1": 0.588235
+        },
+        {
+          "case_id": "fastapi-test-002",
+          "question_type": "factual",
+          "relevant_doc_ids": [
+            "doc-status-code"
+          ],
+          "retrieved_ids": [
+            "doc-status-code",
+            "doc-lifespan"
+          ],
+          "hit_at_k": 1.0,
+          "recall_at_k": 1.0,
+          "mrr": 1.0,
+          "ndcg_at_k": 1.0,
+          "exact_match": 1.0,
+          "token_f1": 1.0
+        },
+        {
+          "case_id": "fastapi-test-003",
+          "question_type": "factual",
+          "relevant_doc_ids": [
+            "doc-status-code"
+          ],
+          "retrieved_ids": [
+            "doc-status-code",
+            "doc-lifespan"
+          ],
+          "hit_at_k": 1.0,
+          "recall_at_k": 1.0,
+          "mrr": 1.0,
+          "ndcg_at_k": 1.0,
+          "exact_match": 1.0,
+          "token_f1": 1.0
+        },
+        {
+          "case_id": "fastapi-test-004",
+          "question_type": "factual",
+          "relevant_doc_ids": [
+            "doc-background-tasks"
+          ],
+          "retrieved_ids": [
+            "doc-background-tasks",
+            "doc-status-code"
+          ],
+          "hit_at_k": 1.0,
+          "recall_at_k": 1.0,
+          "mrr": 1.0,
+          "ndcg_at_k": 1.0,
+          "exact_match": 0.0,
+          "token_f1": 0.75
+        },
+        {
+          "case_id": "fastapi-test-005",
+          "question_type": "factual",
+          "relevant_doc_ids": [
+            "doc-background-tasks"
+          ],
+          "retrieved_ids": [
+            "doc-background-tasks",
+            "doc-query-list"
+          ],
+          "hit_at_k": 1.0,
+          "recall_at_k": 1.0,
+          "mrr": 1.0,
+          "ndcg_at_k": 1.0,
+          "exact_match": 0.0,
+          "token_f1": 0.8
+        },
+        {
+          "case_id": "fastapi-test-006",
+          "question_type": "factual",
+          "relevant_doc_ids": [
+            "doc-lifespan"
+          ],
+          "retrieved_ids": [
+            "doc-lifespan",
+            "doc-handling-errors"
+          ],
+          "hit_at_k": 1.0,
+          "recall_at_k": 1.0,
+          "mrr": 1.0,
+          "ndcg_at_k": 1.0,
+          "exact_match": 1.0,
+          "token_f1": 1.0
+        },
+        {
+          "case_id": "fastapi-test-007",
+          "question_type": "factual",
+          "relevant_doc_ids": [
+            "doc-handling-errors"
+          ],
+          "retrieved_ids": [
+            "doc-handling-errors",
+            "doc-middleware"
+          ],
+          "hit_at_k": 1.0,
+          "recall_at_k": 1.0,
+          "mrr": 1.0,
+          "ndcg_at_k": 1.0,
+          "exact_match": 0.0,
+          "token_f1": 0.588235
+        },
+        {
+          "case_id": "fastapi-test-008",
+          "question_type": "factual",
+          "relevant_doc_ids": [
+            "doc-middleware"
+          ],
+          "retrieved_ids": [
+            "doc-middleware",
+            "doc-dependencies"
+          ],
+          "hit_at_k": 1.0,
+          "recall_at_k": 1.0,
+          "mrr": 1.0,
+          "ndcg_at_k": 1.0,
+          "exact_match": 0.0,
+          "token_f1": 0.5
+        },
+        {
+          "case_id": "fastapi-test-009",
+          "question_type": "factual",
+          "relevant_doc_ids": [
+            "doc-dependencies"
+          ],
+          "retrieved_ids": [
+            "doc-dependencies",
+            "doc-lifespan"
+          ],
+          "hit_at_k": 1.0,
+          "recall_at_k": 1.0,
+          "mrr": 1.0,
+          "ndcg_at_k": 1.0,
+          "exact_match": 0.0,
+          "token_f1": 0.588235
+        },
+        {
+          "case_id": "fastapi-test-010",
+          "question_type": "factual",
+          "relevant_doc_ids": [
+            "doc-change-status"
+          ],
+          "retrieved_ids": [
+            "doc-change-status",
+            "doc-middleware"
+          ],
+          "hit_at_k": 1.0,
+          "recall_at_k": 1.0,
+          "mrr": 1.0,
+          "ndcg_at_k": 1.0,
+          "exact_match": 1.0,
+          "token_f1": 1.0
+        },
+        {
+          "case_id": "fastapi-test-011",
+          "question_type": "multiple_choice",
+          "relevant_doc_ids": [
+            "doc-status-code"
+          ],
+          "retrieved_ids": [
+            "doc-status-code",
+            "doc-dependencies"
+          ],
+          "hit_at_k": 1.0,
+          "recall_at_k": 1.0,
+          "mrr": 1.0,
+          "ndcg_at_k": 1.0,
+          "exact_match": 0.0,
+          "token_f1": 0.8
+        },
+        {
+          "case_id": "fastapi-test-012",
+          "question_type": "multiple_choice",
+          "relevant_doc_ids": [
+            "doc-background-tasks"
+          ],
+          "retrieved_ids": [
+            "doc-background-tasks",
+            "doc-query-list"
+          ],
+          "hit_at_k": 1.0,
+          "recall_at_k": 1.0,
+          "mrr": 1.0,
+          "ndcg_at_k": 1.0,
+          "exact_match": 0.0,
+          "token_f1": 1.0
+        },
+        {
+          "case_id": "fastapi-test-013",
+          "question_type": "multiple_choice",
+          "relevant_doc_ids": [
+            "doc-query-list"
+          ],
+          "retrieved_ids": [
+            "doc-query-list",
+            "doc-dependencies"
+          ],
+          "hit_at_k": 1.0,
+          "recall_at_k": 1.0,
+          "mrr": 1.0,
+          "ndcg_at_k": 1.0,
+          "exact_match": 0.0,
+          "token_f1": 1.0
+        },
+        {
+          "case_id": "fastapi-test-014",
+          "question_type": "multiple_choice",
+          "relevant_doc_ids": [
+            "doc-dependencies"
+          ],
+          "retrieved_ids": [
+            "doc-dependencies",
+            "doc-change-status"
+          ],
+          "hit_at_k": 1.0,
+          "recall_at_k": 1.0,
+          "mrr": 1.0,
+          "ndcg_at_k": 1.0,
+          "exact_match": 0.0,
+          "token_f1": 1.0
+        },
+        {
+          "case_id": "fastapi-test-015",
+          "question_type": "multiple_choice",
+          "relevant_doc_ids": [
+            "doc-handling-errors"
+          ],
+          "retrieved_ids": [
+            "doc-handling-errors",
+            "doc-dependencies"
+          ],
+          "hit_at_k": 1.0,
+          "recall_at_k": 1.0,
+          "mrr": 1.0,
+          "ndcg_at_k": 1.0,
+          "exact_match": 0.0,
+          "token_f1": 0.833333
+        },
+        {
+          "case_id": "fastapi-test-016",
+          "question_type": "multi_hop",
+          "relevant_doc_ids": [
+            "doc-dependencies"
+          ],
+          "retrieved_ids": [
+            "doc-dependencies",
+            "doc-middleware"
+          ],
+          "hit_at_k": 1.0,
+          "recall_at_k": 1.0,
+          "mrr": 1.0,
+          "ndcg_at_k": 1.0,
+          "exact_match": 0.0,
+          "token_f1": 0.611111
+        },
+        {
+          "case_id": "fastapi-test-017",
+          "question_type": "multi_hop",
+          "relevant_doc_ids": [
+            "doc-change-status"
+          ],
+          "retrieved_ids": [
+            "doc-change-status",
+            "doc-status-code"
+          ],
+          "hit_at_k": 1.0,
+          "recall_at_k": 1.0,
+          "mrr": 1.0,
+          "ndcg_at_k": 1.0,
+          "exact_match": 1.0,
+          "token_f1": 1.0
+        },
+        {
+          "case_id": "fastapi-test-018",
+          "question_type": "multi_hop",
+          "relevant_doc_ids": [
+            "doc-middleware"
+          ],
+          "retrieved_ids": [
+            "doc-middleware",
+            "doc-handling-errors"
+          ],
+          "hit_at_k": 1.0,
+          "recall_at_k": 1.0,
+          "mrr": 1.0,
+          "ndcg_at_k": 1.0,
+          "exact_match": 0.0,
+          "token_f1": 0.869565
+        },
+        {
+          "case_id": "fastapi-test-019",
+          "question_type": "multi_hop",
+          "relevant_doc_ids": [
+            "doc-background-tasks"
+          ],
+          "retrieved_ids": [
+            "doc-background-tasks",
+            "doc-middleware"
+          ],
+          "hit_at_k": 1.0,
+          "recall_at_k": 1.0,
+          "mrr": 1.0,
+          "ndcg_at_k": 1.0,
+          "exact_match": 0.0,
+          "token_f1": 0.733333
+        },
+        {
+          "case_id": "fastapi-test-020",
+          "question_type": "multi_hop",
+          "relevant_doc_ids": [
+            "doc-change-status"
+          ],
+          "retrieved_ids": [
+            "doc-change-status",
+            "doc-middleware"
+          ],
+          "hit_at_k": 1.0,
+          "recall_at_k": 1.0,
+          "mrr": 1.0,
+          "ndcg_at_k": 1.0,
+          "exact_match": 0.0,
+          "token_f1": 0.565217
+        },
+        {
+          "case_id": "fastapi-test-021",
+          "question_type": "ambiguous",
+          "relevant_doc_ids": [
+            "doc-change-status",
+            "doc-status-code"
+          ],
+          "retrieved_ids": [
+            "doc-lifespan",
+            "doc-status-code"
+          ],
+          "hit_at_k": 1.0,
+          "recall_at_k": 0.5,
+          "mrr": 0.5,
+          "ndcg_at_k": 0.38685280723454163,
+          "exact_match": 0.0,
+          "token_f1": 0.133333
+        },
+        {
+          "case_id": "fastapi-test-022",
+          "question_type": "ambiguous",
+          "relevant_doc_ids": [
+            "doc-lifespan"
+          ],
+          "retrieved_ids": [
+            "doc-middleware",
+            "doc-lifespan"
+          ],
+          "hit_at_k": 1.0,
+          "recall_at_k": 1.0,
+          "mrr": 0.5,
+          "ndcg_at_k": 0.6309297535714575,
+          "exact_match": 0.0,
+          "token_f1": 0.27451
+        },
+        {
+          "case_id": "fastapi-test-023",
+          "question_type": "adversarial_unanswerable",
+          "relevant_doc_ids": [
+            "doc-background-tasks",
+            "doc-status-code"
+          ],
+          "retrieved_ids": [
+            "doc-background-tasks",
+            "doc-middleware"
+          ],
+          "hit_at_k": 1.0,
+          "recall_at_k": 0.5,
+          "mrr": 1.0,
+          "ndcg_at_k": 0.6131471927654584,
+          "exact_match": 0.0,
+          "token_f1": 0.375
+        },
+        {
+          "case_id": "fastapi-test-024",
+          "question_type": "adversarial_unanswerable",
+          "relevant_doc_ids": [
+            "doc-handling-errors"
+          ],
+          "retrieved_ids": [
+            "doc-handling-errors",
+            "doc-middleware"
+          ],
+          "hit_at_k": 1.0,
+          "recall_at_k": 1.0,
+          "mrr": 1.0,
+          "ndcg_at_k": 1.0,
+          "exact_match": 0.0,
+          "token_f1": 0.5
+        },
+        {
+          "case_id": "fastapi-test-025",
+          "question_type": "adversarial_trap",
+          "relevant_doc_ids": [
+            "doc-status-code"
+          ],
+          "retrieved_ids": [
+            "doc-status-code",
+            "doc-query-list"
+          ],
+          "hit_at_k": 1.0,
+          "recall_at_k": 1.0,
+          "mrr": 1.0,
+          "ndcg_at_k": 1.0,
+          "exact_match": 0.0,
+          "token_f1": 0.454545
+        },
+        {
+          "case_id": "fastapi-test-026",
+          "question_type": "adversarial_trap",
+          "relevant_doc_ids": [
+            "doc-background-tasks"
+          ],
+          "retrieved_ids": [
+            "doc-background-tasks",
+            "doc-dependencies"
+          ],
+          "hit_at_k": 1.0,
+          "recall_at_k": 1.0,
+          "mrr": 1.0,
+          "ndcg_at_k": 1.0,
+          "exact_match": 0.0,
+          "token_f1": 0.941176
+        },
+        {
+          "case_id": "fastapi-test-027",
+          "question_type": "adversarial_unanswerable",
+          "relevant_doc_ids": [
+            "doc-middleware"
+          ],
+          "retrieved_ids": [
+            "doc-background-tasks",
+            "doc-middleware"
+          ],
+          "hit_at_k": 1.0,
+          "recall_at_k": 1.0,
+          "mrr": 0.5,
+          "ndcg_at_k": 0.6309297535714575,
+          "exact_match": 0.0,
+          "token_f1": 0.8
+        },
+        {
+          "case_id": "fastapi-test-028",
+          "question_type": "adversarial_unanswerable",
+          "relevant_doc_ids": [
+            "doc-dependencies"
+          ],
+          "retrieved_ids": [
+            "doc-query-list",
+            "doc-change-status"
+          ],
+          "hit_at_k": 0.0,
+          "recall_at_k": 0.0,
+          "mrr": 0.0,
+          "ndcg_at_k": 0.0,
+          "exact_match": 0.0,
+          "token_f1": 0.266667
+        },
+        {
+          "case_id": "fastapi-test-029",
+          "question_type": "adversarial_unanswerable",
+          "relevant_doc_ids": [
+            "doc-status-code"
+          ],
+          "retrieved_ids": [
+            "doc-handling-errors",
+            "doc-status-code"
+          ],
+          "hit_at_k": 1.0,
+          "recall_at_k": 1.0,
+          "mrr": 0.5,
+          "ndcg_at_k": 0.6309297535714575,
+          "exact_match": 0.0,
+          "token_f1": 0.592593
+        },
+        {
+          "case_id": "fastapi-test-030",
+          "question_type": "adversarial_trap",
+          "relevant_doc_ids": [
+            "doc-dependencies"
+          ],
+          "retrieved_ids": [
+            "doc-dependencies",
+            "doc-middleware"
+          ],
+          "hit_at_k": 1.0,
+          "recall_at_k": 1.0,
+          "mrr": 1.0,
+          "ndcg_at_k": 1.0,
+          "exact_match": 0.0,
+          "token_f1": 0.518519
+        }
+      ]
+    },
+    {
+      "name": "llm_top4",
+      "model_id": "rag-gemini-3-1-flash-lite-top4",
+      "top_k": 4,
+      "generator": "llm",
+      "model": "gemini/gemini-3.1-flash-lite",
+      "run_id": "2bab42e124e7",
+      "overall": {
+        "n": 30,
+        "hit_at_k": 1.0,
+        "recall_at_k": 0.983333,
+        "mrr": 0.911111,
+        "ndcg_at_k": 0.921895,
+        "exact_match": 0.166667,
+        "token_f1": 0.719647
+      },
+      "by_question_type": {
+        "adversarial_trap": {
+          "n": 3,
+          "hit_at_k": 1.0,
+          "recall_at_k": 1.0,
+          "mrr": 1.0,
+          "ndcg_at_k": 1.0,
+          "exact_match": 0.0,
+          "token_f1": 0.701619
+        },
+        "adversarial_unanswerable": {
+          "n": 5,
+          "hit_at_k": 1.0,
+          "recall_at_k": 0.9,
+          "mrr": 0.666667,
+          "ndcg_at_k": 0.675001,
+          "exact_match": 0.0,
+          "token_f1": 0.575923
+        },
+        "ambiguous": {
+          "n": 2,
+          "hit_at_k": 1.0,
+          "recall_at_k": 1.0,
+          "mrr": 0.5,
+          "ndcg_at_k": 0.640925,
+          "exact_match": 0.0,
+          "token_f1": 0.290513
+        },
+        "factual": {
+          "n": 10,
+          "hit_at_k": 1.0,
+          "recall_at_k": 1.0,
+          "mrr": 1.0,
+          "ndcg_at_k": 1.0,
+          "exact_match": 0.4,
+          "token_f1": 0.761134
+        },
+        "multi_hop": {
+          "n": 5,
+          "hit_at_k": 1.0,
+          "recall_at_k": 1.0,
+          "mrr": 1.0,
+          "ndcg_at_k": 1.0,
+          "exact_match": 0.2,
+          "token_f1": 0.755845
+        },
+        "multiple_choice": {
+          "n": 5,
+          "hit_at_k": 1.0,
+          "recall_at_k": 1.0,
+          "mrr": 1.0,
+          "ndcg_at_k": 1.0,
+          "exact_match": 0.0,
+          "token_f1": 0.926667
+        }
+      },
+      "cases": [
+        {
+          "case_id": "fastapi-test-001",
+          "question_type": "factual",
+          "relevant_doc_ids": [
+            "doc-status-code"
+          ],
+          "retrieved_ids": [
+            "doc-status-code",
+            "doc-lifespan",
+            "doc-change-status",
+            "doc-middleware"
+          ],
+          "hit_at_k": 1.0,
+          "recall_at_k": 1.0,
+          "mrr": 1.0,
+          "ndcg_at_k": 1.0,
+          "exact_match": 0.0,
+          "token_f1": 0.588235
+        },
+        {
+          "case_id": "fastapi-test-002",
+          "question_type": "factual",
+          "relevant_doc_ids": [
+            "doc-status-code"
+          ],
+          "retrieved_ids": [
+            "doc-status-code",
+            "doc-lifespan",
+            "doc-dependencies",
+            "doc-change-status"
+          ],
+          "hit_at_k": 1.0,
+          "recall_at_k": 1.0,
+          "mrr": 1.0,
+          "ndcg_at_k": 1.0,
+          "exact_match": 1.0,
+          "token_f1": 1.0
+        },
+        {
+          "case_id": "fastapi-test-003",
+          "question_type": "factual",
+          "relevant_doc_ids": [
+            "doc-status-code"
+          ],
+          "retrieved_ids": [
+            "doc-status-code",
+            "doc-lifespan",
+            "doc-dependencies",
+            "doc-change-status"
+          ],
+          "hit_at_k": 1.0,
+          "recall_at_k": 1.0,
+          "mrr": 1.0,
+          "ndcg_at_k": 1.0,
+          "exact_match": 1.0,
+          "token_f1": 1.0
+        },
+        {
+          "case_id": "fastapi-test-004",
+          "question_type": "factual",
+          "relevant_doc_ids": [
+            "doc-background-tasks"
+          ],
+          "retrieved_ids": [
+            "doc-background-tasks",
+            "doc-status-code",
+            "doc-lifespan",
+            "doc-handling-errors"
+          ],
+          "hit_at_k": 1.0,
+          "recall_at_k": 1.0,
+          "mrr": 1.0,
+          "ndcg_at_k": 1.0,
+          "exact_match": 0.0,
+          "token_f1": 0.75
+        },
+        {
+          "case_id": "fastapi-test-005",
+          "question_type": "factual",
+          "relevant_doc_ids": [
+            "doc-background-tasks"
+          ],
+          "retrieved_ids": [
+            "doc-background-tasks",
+            "doc-query-list",
+            "doc-handling-errors",
+            "doc-dependencies"
+          ],
+          "hit_at_k": 1.0,
+          "recall_at_k": 1.0,
+          "mrr": 1.0,
+          "ndcg_at_k": 1.0,
+          "exact_match": 0.0,
+          "token_f1": 0.714286
+        },
+        {
+          "case_id": "fastapi-test-006",
+          "question_type": "factual",
+          "relevant_doc_ids": [
+            "doc-lifespan"
+          ],
+          "retrieved_ids": [
+            "doc-lifespan",
+            "doc-handling-errors",
+            "doc-dependencies",
+            "doc-status-code"
+          ],
+          "hit_at_k": 1.0,
+          "recall_at_k": 1.0,
+          "mrr": 1.0,
+          "ndcg_at_k": 1.0,
+          "exact_match": 1.0,
+          "token_f1": 1.0
+        },
+        {
+          "case_id": "fastapi-test-007",
+          "question_type": "factual",
+          "relevant_doc_ids": [
+            "doc-handling-errors"
+          ],
+          "retrieved_ids": [
+            "doc-handling-errors",
+            "doc-middleware",
+            "doc-lifespan",
+            "doc-dependencies"
+          ],
+          "hit_at_k": 1.0,
+          "recall_at_k": 1.0,
+          "mrr": 1.0,
+          "ndcg_at_k": 1.0,
+          "exact_match": 0.0,
+          "token_f1": 0.470588
+        },
+        {
+          "case_id": "fastapi-test-008",
+          "question_type": "factual",
+          "relevant_doc_ids": [
+            "doc-middleware"
+          ],
+          "retrieved_ids": [
+            "doc-middleware",
+            "doc-dependencies",
+            "doc-lifespan",
+            "doc-handling-errors"
+          ],
+          "hit_at_k": 1.0,
+          "recall_at_k": 1.0,
+          "mrr": 1.0,
+          "ndcg_at_k": 1.0,
+          "exact_match": 0.0,
+          "token_f1": 0.5
+        },
+        {
+          "case_id": "fastapi-test-009",
+          "question_type": "factual",
+          "relevant_doc_ids": [
+            "doc-dependencies"
+          ],
+          "retrieved_ids": [
+            "doc-dependencies",
+            "doc-lifespan",
+            "doc-query-list",
+            "doc-middleware"
+          ],
+          "hit_at_k": 1.0,
+          "recall_at_k": 1.0,
+          "mrr": 1.0,
+          "ndcg_at_k": 1.0,
+          "exact_match": 0.0,
+          "token_f1": 0.588235
+        },
+        {
+          "case_id": "fastapi-test-010",
+          "question_type": "factual",
+          "relevant_doc_ids": [
+            "doc-change-status"
+          ],
+          "retrieved_ids": [
+            "doc-change-status",
+            "doc-middleware",
+            "doc-dependencies",
+            "doc-background-tasks"
+          ],
+          "hit_at_k": 1.0,
+          "recall_at_k": 1.0,
+          "mrr": 1.0,
+          "ndcg_at_k": 1.0,
+          "exact_match": 1.0,
+          "token_f1": 1.0
+        },
+        {
+          "case_id": "fastapi-test-011",
+          "question_type": "multiple_choice",
+          "relevant_doc_ids": [
+            "doc-status-code"
+          ],
+          "retrieved_ids": [
+            "doc-status-code",
+            "doc-dependencies",
+            "doc-change-status",
+            "doc-middleware"
+          ],
+          "hit_at_k": 1.0,
+          "recall_at_k": 1.0,
+          "mrr": 1.0,
+          "ndcg_at_k": 1.0,
+          "exact_match": 0.0,
+          "token_f1": 0.8
+        },
+        {
+          "case_id": "fastapi-test-012",
+          "question_type": "multiple_choice",
+          "relevant_doc_ids": [
+            "doc-background-tasks"
+          ],
+          "retrieved_ids": [
+            "doc-background-tasks",
+            "doc-query-list",
+            "doc-status-code",
+            "doc-change-status"
+          ],
+          "hit_at_k": 1.0,
+          "recall_at_k": 1.0,
+          "mrr": 1.0,
+          "ndcg_at_k": 1.0,
+          "exact_match": 0.0,
+          "token_f1": 1.0
+        },
+        {
+          "case_id": "fastapi-test-013",
+          "question_type": "multiple_choice",
+          "relevant_doc_ids": [
+            "doc-query-list"
+          ],
+          "retrieved_ids": [
+            "doc-query-list",
+            "doc-dependencies",
+            "doc-status-code",
+            "doc-lifespan"
+          ],
+          "hit_at_k": 1.0,
+          "recall_at_k": 1.0,
+          "mrr": 1.0,
+          "ndcg_at_k": 1.0,
+          "exact_match": 0.0,
+          "token_f1": 1.0
+        },
+        {
+          "case_id": "fastapi-test-014",
+          "question_type": "multiple_choice",
+          "relevant_doc_ids": [
+            "doc-dependencies"
+          ],
+          "retrieved_ids": [
+            "doc-dependencies",
+            "doc-change-status",
+            "doc-query-list",
+            "doc-middleware"
+          ],
+          "hit_at_k": 1.0,
+          "recall_at_k": 1.0,
+          "mrr": 1.0,
+          "ndcg_at_k": 1.0,
+          "exact_match": 0.0,
+          "token_f1": 1.0
+        },
+        {
+          "case_id": "fastapi-test-015",
+          "question_type": "multiple_choice",
+          "relevant_doc_ids": [
+            "doc-handling-errors"
+          ],
+          "retrieved_ids": [
+            "doc-handling-errors",
+            "doc-dependencies",
+            "doc-status-code",
+            "doc-middleware"
+          ],
+          "hit_at_k": 1.0,
+          "recall_at_k": 1.0,
+          "mrr": 1.0,
+          "ndcg_at_k": 1.0,
+          "exact_match": 0.0,
+          "token_f1": 0.833333
+        },
+        {
+          "case_id": "fastapi-test-016",
+          "question_type": "multi_hop",
+          "relevant_doc_ids": [
+            "doc-dependencies"
+          ],
+          "retrieved_ids": [
+            "doc-dependencies",
+            "doc-middleware",
+            "doc-query-list",
+            "doc-change-status"
+          ],
+          "hit_at_k": 1.0,
+          "recall_at_k": 1.0,
+          "mrr": 1.0,
+          "ndcg_at_k": 1.0,
+          "exact_match": 0.0,
+          "token_f1": 0.611111
+        },
+        {
+          "case_id": "fastapi-test-017",
+          "question_type": "multi_hop",
+          "relevant_doc_ids": [
+            "doc-change-status"
+          ],
+          "retrieved_ids": [
+            "doc-change-status",
+            "doc-status-code",
+            "doc-middleware",
+            "doc-lifespan"
+          ],
+          "hit_at_k": 1.0,
+          "recall_at_k": 1.0,
+          "mrr": 1.0,
+          "ndcg_at_k": 1.0,
+          "exact_match": 1.0,
+          "token_f1": 1.0
+        },
+        {
+          "case_id": "fastapi-test-018",
+          "question_type": "multi_hop",
+          "relevant_doc_ids": [
+            "doc-middleware"
+          ],
+          "retrieved_ids": [
+            "doc-middleware",
+            "doc-handling-errors",
+            "doc-query-list",
+            "doc-dependencies"
+          ],
+          "hit_at_k": 1.0,
+          "recall_at_k": 1.0,
+          "mrr": 1.0,
+          "ndcg_at_k": 1.0,
+          "exact_match": 0.0,
+          "token_f1": 0.869565
+        },
+        {
+          "case_id": "fastapi-test-019",
+          "question_type": "multi_hop",
+          "relevant_doc_ids": [
+            "doc-background-tasks"
+          ],
+          "retrieved_ids": [
+            "doc-background-tasks",
+            "doc-middleware",
+            "doc-handling-errors",
+            "doc-status-code"
+          ],
+          "hit_at_k": 1.0,
+          "recall_at_k": 1.0,
+          "mrr": 1.0,
+          "ndcg_at_k": 1.0,
+          "exact_match": 0.0,
+          "token_f1": 0.733333
+        },
+        {
+          "case_id": "fastapi-test-020",
+          "question_type": "multi_hop",
+          "relevant_doc_ids": [
+            "doc-change-status"
+          ],
+          "retrieved_ids": [
+            "doc-change-status",
+            "doc-middleware",
+            "doc-handling-errors",
+            "doc-dependencies"
+          ],
+          "hit_at_k": 1.0,
+          "recall_at_k": 1.0,
+          "mrr": 1.0,
+          "ndcg_at_k": 1.0,
+          "exact_match": 0.0,
+          "token_f1": 0.565217
+        },
+        {
+          "case_id": "fastapi-test-021",
+          "question_type": "ambiguous",
+          "relevant_doc_ids": [
+            "doc-change-status",
+            "doc-status-code"
+          ],
+          "retrieved_ids": [
+            "doc-lifespan",
+            "doc-status-code",
+            "doc-dependencies",
+            "doc-change-status"
+          ],
+          "hit_at_k": 1.0,
+          "recall_at_k": 1.0,
+          "mrr": 0.5,
+          "ndcg_at_k": 0.6509209298071326,
+          "exact_match": 0.0,
+          "token_f1": 0.217391
+        },
+        {
+          "case_id": "fastapi-test-022",
+          "question_type": "ambiguous",
+          "relevant_doc_ids": [
+            "doc-lifespan"
+          ],
+          "retrieved_ids": [
+            "doc-middleware",
+            "doc-lifespan",
+            "doc-handling-errors",
+            "doc-background-tasks"
+          ],
+          "hit_at_k": 1.0,
+          "recall_at_k": 1.0,
+          "mrr": 0.5,
+          "ndcg_at_k": 0.6309297535714575,
+          "exact_match": 0.0,
+          "token_f1": 0.363636
+        },
+        {
+          "case_id": "fastapi-test-023",
+          "question_type": "adversarial_unanswerable",
+          "relevant_doc_ids": [
+            "doc-background-tasks",
+            "doc-status-code"
+          ],
+          "retrieved_ids": [
+            "doc-background-tasks",
+            "doc-middleware",
+            "doc-handling-errors",
+            "doc-dependencies"
+          ],
+          "hit_at_k": 1.0,
+          "recall_at_k": 0.5,
+          "mrr": 1.0,
+          "ndcg_at_k": 0.6131471927654584,
+          "exact_match": 0.0,
+          "token_f1": 0.375
+        },
+        {
+          "case_id": "fastapi-test-024",
+          "question_type": "adversarial_unanswerable",
+          "relevant_doc_ids": [
+            "doc-handling-errors"
+          ],
+          "retrieved_ids": [
+            "doc-handling-errors",
+            "doc-middleware",
+            "doc-query-list",
+            "doc-lifespan"
+          ],
+          "hit_at_k": 1.0,
+          "recall_at_k": 1.0,
+          "mrr": 1.0,
+          "ndcg_at_k": 1.0,
+          "exact_match": 0.0,
+          "token_f1": 0.717949
+        },
+        {
+          "case_id": "fastapi-test-025",
+          "question_type": "adversarial_trap",
+          "relevant_doc_ids": [
+            "doc-status-code"
+          ],
+          "retrieved_ids": [
+            "doc-status-code",
+            "doc-query-list",
+            "doc-handling-errors",
+            "doc-dependencies"
+          ],
+          "hit_at_k": 1.0,
+          "recall_at_k": 1.0,
+          "mrr": 1.0,
+          "ndcg_at_k": 1.0,
+          "exact_match": 0.0,
+          "token_f1": 0.645161
+        },
+        {
+          "case_id": "fastapi-test-026",
+          "question_type": "adversarial_trap",
+          "relevant_doc_ids": [
+            "doc-background-tasks"
+          ],
+          "retrieved_ids": [
+            "doc-background-tasks",
+            "doc-dependencies",
+            "doc-middleware",
+            "doc-lifespan"
+          ],
+          "hit_at_k": 1.0,
+          "recall_at_k": 1.0,
+          "mrr": 1.0,
+          "ndcg_at_k": 1.0,
+          "exact_match": 0.0,
+          "token_f1": 0.941176
+        },
+        {
+          "case_id": "fastapi-test-027",
+          "question_type": "adversarial_unanswerable",
+          "relevant_doc_ids": [
+            "doc-middleware"
+          ],
+          "retrieved_ids": [
+            "doc-background-tasks",
+            "doc-middleware",
+            "doc-dependencies",
+            "doc-status-code"
+          ],
+          "hit_at_k": 1.0,
+          "recall_at_k": 1.0,
+          "mrr": 0.5,
+          "ndcg_at_k": 0.6309297535714575,
+          "exact_match": 0.0,
+          "token_f1": 0.8
+        },
+        {
+          "case_id": "fastapi-test-028",
+          "question_type": "adversarial_unanswerable",
+          "relevant_doc_ids": [
+            "doc-dependencies"
+          ],
+          "retrieved_ids": [
+            "doc-query-list",
+            "doc-change-status",
+            "doc-dependencies",
+            "doc-middleware"
+          ],
+          "hit_at_k": 1.0,
+          "recall_at_k": 1.0,
+          "mrr": 0.3333333333333333,
+          "ndcg_at_k": 0.5,
+          "exact_match": 0.0,
+          "token_f1": 0.266667
+        },
+        {
+          "case_id": "fastapi-test-029",
+          "question_type": "adversarial_unanswerable",
+          "relevant_doc_ids": [
+            "doc-status-code"
+          ],
+          "retrieved_ids": [
+            "doc-handling-errors",
+            "doc-status-code",
+            "doc-change-status",
+            "doc-lifespan"
+          ],
+          "hit_at_k": 1.0,
+          "recall_at_k": 1.0,
+          "mrr": 0.5,
+          "ndcg_at_k": 0.6309297535714575,
+          "exact_match": 0.0,
+          "token_f1": 0.72
+        },
+        {
+          "case_id": "fastapi-test-030",
+          "question_type": "adversarial_trap",
+          "relevant_doc_ids": [
+            "doc-dependencies"
+          ],
+          "retrieved_ids": [
+            "doc-dependencies",
+            "doc-middleware",
+            "doc-change-status",
+            "doc-lifespan"
+          ],
+          "hit_at_k": 1.0,
+          "recall_at_k": 1.0,
+          "mrr": 1.0,
+          "ndcg_at_k": 1.0,
+          "exact_match": 0.0,
+          "token_f1": 0.518519
+        }
+      ]
+    }
+  ]
+}

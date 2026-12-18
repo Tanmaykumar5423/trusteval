@@ -1,0 +1,27 @@
+{
+  "generated_at": "2026-12-18T14:13:09Z",
+  "source": "docs/reports/rag_case_study.json",
+  "config": "llm_top4",
+  "n_cases": 30,
+  "trials": 100,
+  "max_mde": 0.1,
+  "n_resamples": 2000,
+  "seed": 12345,
+  "elapsed_s": 0.43,
+  "evaluators": [
+    "exact_match",
+    "token_f1"
+  ],
+  "status_counts": {
+    "INCONCLUSIVE": 100
+  },
+  "false_positive_rate": 0.0,
+  "false_positive_ci": [
+    3.469446951953614e-18,
+    0.03699349820698568
+  ],
+  "evaluator_fail_counts": {},
+  "first_failures": [],
+  "method": "Each trial independently permutes observed per-case baseline scores across cases within each evaluator, then runs the paired permutation gate (Holm correction, max_mde). Permutation makes candidate exchangeable with baseline under the null.",
+  "limitations": "This is a null simulation, not a live temperature>0 A/A campaign. It reuses observed score variation and does not capture new stochastic generations."
+}

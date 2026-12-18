@@ -1,0 +1,43 @@
+{
+  "status": "awaiting_human_labels",
+  "seed": 42,
+  "n_items": 100,
+  "class_counts": {
+    "fail": 60,
+    "pass": 40
+  },
+  "by_question_type": {
+    "adversarial_trap": {
+      "fail": 6,
+      "pass": 2
+    },
+    "adversarial_unanswerable": {
+      "fail": 21,
+      "pass": 2
+    },
+    "ambiguous": {
+      "fail": 2,
+      "pass": 2
+    },
+    "factual": {
+      "fail": 25,
+      "pass": 24
+    },
+    "multi_hop": {
+      "fail": 3,
+      "pass": 5
+    },
+    "multiple_choice": {
+      "fail": 3,
+      "pass": 5
+    }
+  },
+  "candidate_model_mix": {
+    "gemini/gemini-3.1-flash-lite-preview": 37,
+    "gemini/gemini-3.5-flash-lite": 31,
+    "gemini/gemini-flash-lite-latest": 32
+  },
+  "sample_file": "datasets/human_labeling_sample_100.jsonl",
+  "key_file": "datasets/human_labeling_sample_100_key.jsonl",
+  "instructions": "Label each row blind to the proxy label, using only input, reference, and candidate_output. Fill human_label (pass|fail), human_score (1-5), labeler, and labeled_at. Do not open the *_key.jsonl file before labeling."
+}

@@ -1,0 +1,226 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>TrustEval: 12-week task list</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:wght@600;700&family=Public+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#f2f5f7;--surface:#fff;--ink:#17232e;--muted:#566774;--line:#d3dce2;--accent:#0b6b6f;--soft:#dcefef;--now:#a86500;color-scheme:light dark;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#0f171d;--surface:#16212a;--ink:#e7eef3;--muted:#9aaab6;--line:#2b3b47;--accent:#52c6ca;--soft:#173539;--now:#e8a642}}
+:root[data-theme="dark"]{--bg:#0f171d;--surface:#16212a;--ink:#e7eef3;--muted:#9aaab6;--line:#2b3b47;--accent:#52c6ca;--soft:#173539;--now:#e8a642}
+html{scroll-padding-top:env(safe-area-inset-top,0px)}
+*,*::before,*::after{box-sizing:inherit}
+body{margin:0;background:var(--bg);color:var(--ink);font:400 16px/1.5 "Public Sans",system-ui,-apple-system,"Segoe UI",sans-serif}
+main{max-width:760px;margin:0 auto;padding:28px 16px 72px}
+h1,h2{font-family:"Bricolage Grotesque","Public Sans",system-ui,sans-serif;letter-spacing:-.01em}
+h1{font-weight:700;font-size:clamp(28px,6vw,42px);line-height:1.1;margin:0 0 8px}
+h2{font-weight:700;font-size:20px;line-height:1.2;margin:0 0 8px}
+.sub{color:var(--muted);margin:0 0 24px;max-width:60ch}
+.strip,.nums{display:grid;grid-template-columns:repeat(12,1fr);gap:4px}
+.seg{height:16px;border-radius:3px;background:var(--line);overflow:hidden}
+.seg i{display:block;height:100%;width:0;background:var(--accent);transition:width .25s}
+.seg.now{outline:2px solid var(--now);outline-offset:2px}
+.nums{margin-top:6px;font-size:12px;color:var(--muted);text-align:center}
+.stats{display:flex;flex-wrap:wrap;gap:6px 22px;margin:16px 0 28px;font-weight:500}
+.stats b{font-weight:700}
+.card{background:var(--surface);border:1px solid var(--line);border-radius:10px;padding:16px 10px 8px;margin-bottom:28px}
+.card h2{padding:0 6px}
+.empty{padding:6px;color:var(--muted)}
+.task{display:flex;gap:12px;align-items:flex-start;padding:9px 6px;border-radius:6px;cursor:pointer}
+.task:hover{background:var(--soft)}
+.task:focus-within{outline:2px solid var(--accent);outline-offset:1px}
+.task input{flex:none;width:20px;height:20px;margin:2px 0 0;accent-color:var(--accent);cursor:pointer}
+.task input:checked+span{color:var(--muted);text-decoration:line-through;text-decoration-color:var(--line)}
+.task.ms{border-left:3px solid var(--accent);background:var(--soft);margin:6px 0}
+.wk{margin-left:8px;font-size:13px;color:var(--muted)}
+details{background:var(--surface);border:1px solid var(--line);border-radius:10px;margin-bottom:10px}
+summary{display:flex;align-items:center;gap:12px;padding:14px 16px;cursor:pointer;list-style:none}
+summary::-webkit-details-marker{display:none}
+summary::before{content:"";width:8px;height:8px;border-right:2px solid var(--muted);border-bottom:2px solid var(--muted);transform:rotate(-45deg);transition:transform .15s;flex:none}
+details[open] summary::before{transform:rotate(45deg)}
+summary:focus-visible{outline:2px solid var(--accent);outline-offset:-2px;border-radius:10px}
+.wn{font-weight:700;min-width:3.6em}
+.wt{flex:1;font-weight:500}
+.dates{color:var(--muted);font-size:14px;white-space:nowrap}
+.cnt{font-weight:600;min-width:2.8em;text-align:right}
+.pill{font-size:12px;font-weight:600;color:var(--now);border:1px solid var(--now);border-radius:99px;padding:1px 8px;margin-left:8px;white-space:nowrap}
+.body{padding:0 10px 12px}
+.exit{margin:0 6px 8px;color:var(--muted);font-size:14px}
+.tools{display:flex;flex-wrap:wrap;gap:12px 20px;align-items:center;margin-top:28px;color:var(--muted);font-size:14px}
+input[type=date],button{font:inherit;color:var(--ink);background:var(--surface);border:1px solid var(--line);border-radius:6px;padding:6px 10px}
+button{cursor:pointer}
+button:focus-visible,input[type=date]:focus-visible{outline:2px solid var(--accent)}
+@media (max-width:560px){.dates{display:none}summary{padding:12px}}
+@media (prefers-reduced-motion:reduce){*{transition:none!important}}
+</style>
+</head>
+<body>
+<main>
+  <h1>Build TrustEval in 12 weeks</h1>
+  <p class="sub">Working title for your LLM evaluation project. Tick tasks as you finish them; progress is saved in this browser.</p>
+  <div class="strip" id="strip" aria-hidden="true"></div>
+  <div class="nums" id="nums" aria-hidden="true"></div>
+  <div class="stats" id="stats" aria-live="polite"></div>
+  <section class="card"><h2>Up next</h2><div id="next"></div></section>
+  <div id="weeks"></div>
+  <div class="tools">
+    <label>Week 1 starts <input type="date" id="start"></label>
+    <button type="button" id="reset">Reset progress</button>
+  </div>
+</main>
+<script>
+const WEEKS=[
+{n:1,title:"Discover and design",exit:"Spec written and CI green on a hello-world commit.",tasks:[
+"Try 3 or 4 existing eval tools (promptfoo, DeepEval, Inspect AI) on one toy task and note what frustrated you",
+"Write the 1-page spec: problem, users, goals, scope",
+"Pick the final project name and create the repo",
+"Scaffold with uv, ruff, mypy, pytest, and pre-commit",
+"Add a CI workflow that runs lint and tests",
+"Define the Pydantic models and the evaluator interface",
+"Choose the RAG corpus and draft the first 20 questions",
+"Write the first 3 ADRs: evaluator interface, storage, judge prompt versioning"]},
+{n:2,title:"Core pipeline",exit:"trusteval run completes on 50 cases and stores results.",tasks:[
+"Build the dataset loader with schema validation and a content hash",
+"Add the LiteLLM target adapter (hosted model and Ollama)",
+"Write the async runner with a concurrency limit",
+"Create the SQLite store: datasets, cases, runs, outputs, scores",
+"Add deterministic evaluators: exact match, regex, JSON-schema validity, F1",
+"Wire up the trusteval run CLI command",
+{m:"M1",t:"Run end-to-end on 50 cases"}]},
+{n:3,title:"Robustness and judge v1",exit:"A rubric judge returns validated structured scores, and a killed run resumes.",tasks:[
+"Add a response cache keyed on model, prompt, params, and input",
+"Add retries with backoff and rate-limit handling",
+"Resume a killed run without repeating completed calls",
+"Track tokens and cost per run, with a budget cap",
+"Finish the evaluator plugin interface",
+"Build the rubric judge with structured JSON output and retry on malformed output",
+"Test with a mock LLM server and recorded cassettes"]},
+{n:4,title:"Judge v2",exit:"All core evaluators work and a cost report prints per run.",tasks:[
+"Build the pairwise judge with position swapping",
+"Version judge prompts and pin them in the run config",
+"Polish the CLI: help text, clear errors, dry-run cost estimate",
+"Add fault-injection tests: 429s, timeouts, kill mid-run",
+"Pick calibration items and start labeling (target 300 total)",
+{m:"M2",t:"All core evaluators plus a cost report"}]},
+{n:5,title:"Calibration",exit:"Agreement metrics match scikit-learn on synthetic labels.",tasks:[
+"Build the labeling UI in Streamlit",
+"Import a public human-judgment dataset (for example MT-Bench human judgments)",
+"Implement Cohen's kappa, Spearman correlation, and a confusion matrix",
+"Validate the metrics against scikit-learn on synthetic labels",
+"Label about 150 items by the end of the week"]},
+{n:6,title:"Bias probes",exit:"A first judge-reliability report exists with real numbers.",tasks:[
+"Build the position-bias probe (flip rate)",
+"Build the verbosity-bias probe",
+"Build the self-preference probe",
+"Test all probes against a fake judge with injected bias",
+"Finish labeling to 300 items and re-label a 10% sample",
+"Run and write up a comparison of at least 2 judges or judge prompts",
+{m:"M3",t:"First judge-reliability report"}]},
+{n:7,title:"RAG module",exit:"RAG metrics agree with your 30 hand-labeled cases.",tasks:[
+"Build the reference RAG app: corpus, retriever, generator",
+"Write the 100 to 200 evaluation questions with reference answers",
+"Add retrieval metrics: hit@k, MRR, nDCG",
+"Add the claim-level faithfulness evaluator",
+"Add the answer-relevance evaluator",
+"Hand-label 30 cases and check metric agreement"]},
+{n:8,title:"Agent module",exit:"Scripted good trajectories pass and bad ones fail.",tasks:[
+"Build the mock-tool environment (calendar, search, files) with deterministic end-state checks",
+"Write 30 to 60 agent tasks",
+"Capture traces: tool calls, arguments, results",
+"Add evaluators: task success, tool-call accuracy, trajectory efficiency",
+"Write scripted good and bad trajectories as tests",
+{m:"M4",t:"RAG and agent evaluation both working"}]},
+{n:9,title:"Statistics, API, dashboard core",exit:"You can compare two runs and see significance in the dashboard.",tasks:[
+"Add bootstrap confidence intervals",
+"Add a paired permutation test for run comparison",
+"Simulate A/A runs and confirm the false-positive rate is 5% or less",
+"Build FastAPI endpoints for runs, scores, and comparison",
+"Build the dashboard run list and metric breakdown pages"]},
+{n:10,title:"Dashboard and regression gate",exit:"An A/A run passes the gate and a degraded prompt fails it.",tasks:[
+"Build the failure explorer: input, output, judge rationale",
+"Build the judge-reliability page",
+"Add the gate command with a non-zero exit code",
+"Build the reusable GitHub Action that comments on the PR",
+"Create a demo repo with a pull request that fails the gate",
+{m:"M5",t:"A/A run passes, degraded prompt fails"}]},
+{n:11,title:"Case studies and hardening",exit:"Both case studies are complete and the throughput goal is met.",tasks:[
+"Run the final RAG case study with the strong judge",
+"Run the final agent case study",
+"Analyze results: tables with confidence intervals and notable failures",
+"Benchmark throughput: 200 cases with 3 evaluators in under 5 minutes",
+"Run security checks: gitleaks and pip-audit",
+"Package for PyPI and build the Docker image",
+{m:"M6",t:"Two case studies complete"}]},
+{n:12,title:"Ship",exit:"The quickstart works on a fresh machine and v1.0 is public.",tasks:[
+"Write the README with a findings table and a 5-minute quickstart",
+"Build the MkDocs site: concepts, CLI and config reference, evaluator guide, CI gate guide",
+"Write the architecture doc and the limitations page",
+"Write the blog post on judge reliability",
+"Record a 2-minute demo video",
+"Deploy the demo to a Hugging Face Space with precomputed results",
+"Test the quickstart on a fresh machine or in Docker",
+"Tag v1.0 and publish to PyPI"]}
+];
+const K='trusteval-tasks-v1',S='trusteval-start-v1';
+let done={'1-1':true,'1-2':true,'1-3':true,'1-4':true,'1-5':true,'1-6':true,'1-7':true,'2-0':true,'2-1':true,'2-2':true,'2-3':true,'2-4':true,'2-5':true,'2-6':true,'3-0':true,'3-1':true,'3-2':true,'3-3':true,'3-4':true,'3-5':true,'3-6':true,'4-0':true,'4-1':true,'4-2':true,'4-3':true,'4-5':true,'5-0':true,'5-1':true,'5-2':true,'5-3':true,'6-0':true,'6-1':true,'6-2':true,'6-3':true,'7-0':true,'7-2':true,'7-3':true,'7-4':true,'8-0':true,'8-1':true,'8-2':true,'8-3':true,'8-4':true,'8-5':true,'9-0':true,'9-1':true,'9-2':true,'9-3':true,'9-4':true,'10-0':true,'10-1':true,'10-2':true,'10-3':true,'10-5':true,'11-3':true,'11-4':true,'11-5':true,'12-0':true,'12-1':true,'12-2':true,'12-3':true},start='2026-11-23';
+try{const d=localStorage.getItem(K);if(d)done=Object.assign(done,JSON.parse(d)||{});const s=localStorage.getItem(S);if(s)start=s}catch(e){}
+const save=()=>{try{localStorage.setItem(K,JSON.stringify(done))}catch(e){}};
+const $=id=>document.getElementById(id);
+const esc=s=>s.replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
+const norm=t=>typeof t==='string'?{t}:t;
+const ALL=WEEKS.flatMap(w=>w.tasks.map((t,i)=>({id:w.n+'-'+i,w:w.n,o:norm(t)})));
+const base=()=>{const [y,m,d]=start.split('-').map(Number);return new Date(y,m-1,d)};
+const fmt=d=>d.toLocaleDateString(undefined,{month:'short',day:'numeric'});
+const range=n=>{const s=base();s.setDate(s.getDate()+7*(n-1));const e=new Date(s);e.setDate(e.getDate()+6);return fmt(s)+' \u2013 '+fmt(e)};
+const curWeek=()=>{const t=new Date();t.setHours(0,0,0,0);return Math.floor(Math.round((t-base())/864e5)/7)+1};
+const row=(a,showWeek)=>`<label class="task${a.o.m?' ms':''}"><input type="checkbox" data-id="${a.id}"${done[a.id]?' checked':''}><span>${a.o.m?'<b>Milestone '+a.o.m+':</b> ':''}${esc(a.o.t)}${showWeek?'<span class="wk">Week '+a.w+'</span>':''}</span></label>`;
+function build(open){
+  const cw=curWeek();
+  $('weeks').innerHTML=WEEKS.map(w=>{
+    const items=ALL.filter(a=>a.w===w.n);
+    return `<details data-w="${w.n}"${open.has(w.n)?' open':''}><summary><span class="wn">Week ${w.n}</span><span class="wt">${esc(w.title)}${cw===w.n?'<span class="pill">This week</span>':''}</span><span class="dates">${range(w.n)}</span><span class="cnt" data-c="${w.n}"></span></summary><div class="body"><p class="exit">Done when: ${esc(w.exit)}</p>${items.map(a=>row(a)).join('')}</div></details>`;
+  }).join('');
+  $('strip').innerHTML=WEEKS.map(w=>`<div class="seg${cw===w.n?' now':''}" data-s="${w.n}"><i></i></div>`).join('');
+  $('nums').innerHTML=WEEKS.map(w=>`<span>${w.n}</span>`).join('');
+  update();
+}
+function update(focusNext){
+  document.querySelectorAll('input[data-id]').forEach(i=>{i.checked=!!done[i.dataset.id]});
+  WEEKS.forEach(w=>{
+    const items=ALL.filter(a=>a.w===w.n),n=items.filter(a=>done[a.id]).length;
+    const c=document.querySelector(`[data-c="${w.n}"]`);if(c)c.textContent=n+'/'+items.length;
+    const s=document.querySelector(`[data-s="${w.n}"] i`);if(s)s.style.width=(100*n/items.length)+'%';
+  });
+  const total=ALL.length,n=ALL.filter(a=>done[a.id]).length,ms=ALL.filter(a=>a.o.m),msDone=ms.filter(a=>done[a.id]).length;
+  $('stats').innerHTML=`<span><b>${n}</b> of ${total} tasks done (${Math.round(100*n/total)}%)</span><span><b>${msDone}</b> of ${ms.length} milestones</span>`;
+  const next=ALL.filter(a=>!done[a.id]).slice(0,3);
+  $('next').innerHTML=next.length?next.map(a=>row(a,true)).join(''):'<p class="empty">Everything is ticked. Tag v1.0 and ship it.</p>';
+  if(focusNext){const f=$('next').querySelector('input');if(f)f.focus()}
+}
+document.addEventListener('change',e=>{
+  const t=e.target;
+  if(t.matches('input[type=checkbox][data-id]')){
+    if(t.checked)done[t.dataset.id]=true;else delete done[t.dataset.id];
+    save();update(!!t.closest('#next'));
+  }
+});
+$('start').value=start;
+$('start').addEventListener('change',e=>{
+  if(!e.target.value)return;
+  start=e.target.value;try{localStorage.setItem(S,start)}catch(err){}
+  build(new Set([...document.querySelectorAll('details[open]')].map(d=>+d.dataset.w)));
+});
+let armed=false,timer;
+$('reset').addEventListener('click',e=>{
+  if(!armed){armed=true;e.target.textContent='Click again to confirm';timer=setTimeout(()=>{armed=false;e.target.textContent='Reset progress'},4000);return}
+  clearTimeout(timer);armed=false;e.target.textContent='Reset progress';done={};save();update();
+});
+const cw=curWeek();
+const first=(cw>=1&&cw<=WEEKS.length)?cw:(WEEKS.find(w=>ALL.some(a=>a.w===w.n&&!done[a.id]))||WEEKS[0]).n;
+build(new Set([first]));
+</script>
+</body>
+</html>

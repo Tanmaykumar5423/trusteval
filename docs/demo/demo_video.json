@@ -1,0 +1,73 @@
+{
+  "video": "docs\\demo\\trusteval_demo.mp4",
+  "duration_seconds": 133.368,
+  "slides": [
+    {
+      "id": "01_title",
+      "duration": 7.783,
+      "narration": "TrustEval evaluates LLM apps, measures whether judges can be trusted, and blocks regressions in CI. Every number in this two minute tour is built from recorded reports."
+    },
+    {
+      "id": "02_problem",
+      "duration": 7.943,
+      "narration": "Judges can flip winners, reward verbosity, favor their own outputs, or fail silently. Naive gates block good pull requests on noise, or pass underpowered checks."
+    },
+    {
+      "id": "03_pillars",
+      "duration": 6.973,
+      "narration": "Three pillars: evaluate RAG and agent apps; measure judge reliability with bias probes; and gate pull requests with permutation tests and power awareness."
+    },
+    {
+      "id": "04_calibration",
+      "duration": 10.347,
+      "narration": "Three hundred answers across three candidate models and six question types. Labels are AI proxy labels from a Gemini sibling model, not humans; a blind one-hundred-item human labeling sheet is pending. Both judges are pinned Gemini models."
+    },
+    {
+      "id": "05_agreement",
+      "duration": 9.317,
+      "narration": "Against those proxy labels, Judge A reaches kappa 0.84 and Judge B 0.94. Both are Gemini, so shared-family bias may inflate agreement; judge-versus-human is pending real human labels."
+    },
+    {
+      "id": "06_probes",
+      "duration": 15.02,
+      "narration": "Probes expose what agreement hides. On 104 known-winner pairs, strict position accuracy is 0.875 for Judge A and 0.875 for Judge B, with three flips each. The cross-model self-preference mean delta is +0.056 with a CI that includes zero: no evidence at this sample size, not proof of absence."
+    },
+    {
+      "id": "07_rag",
+      "duration": 11.861,
+      "narration": "On thirty held-out FastAPI questions over an eight-chunk corpus, the like-for-like gate comparing top two and top four retrieval returns PASS: token F1 rises 0.017 with a CI crossing zero. Token-F1 length penalties mean the extractive-to-LLM gap is not a finding."
+    },
+    {
+      "id": "08_agent",
+      "duration": 12.781,
+      "narration": "For agents, two real LLM policies call tools turn by turn. On the hard 43-task suite, gemini-3.5-flash-lite passes 81.4% and gemini-3.1-flash-lite passes 86.0%. The earlier thirty-task suite is a ceiling-effect smoke test only."
+    },
+    {
+      "id": "09_gate",
+      "duration": 11.341,
+      "narration": "The gate re-runs the identical prompt as an A A control and gets PASS. On a deliberately degraded prompt it returns FAIL: token F1 fails after Holm correction, while exact match is INCONCLUSIVE as underpowered. A hundred-trial null simulation produces zero false FAILs."
+    },
+    {
+      "id": "10_ci",
+      "duration": 10.342,
+      "narration": "In CI, runs export to small JSON snapshots. The gate reads baseline and candidate files, needs no database, comments a Markdown table, and returns exit codes zero PASS, one FAIL, three INCONCLUSIVE."
+    },
+    {
+      "id": "11_engineering",
+      "duration": 7.797,
+      "narration": "Everything is reproducible: 69 tests stay green at 88.9 percent coverage, typing and linting pass, and every live report rebuilds from cached model responses."
+    },
+    {
+      "id": "12_limitations",
+      "duration": 12.261,
+      "narration": "Caveats are explicit: labels are proxy labels, not human; both judges and the annotator are Gemini; the earlier latest-alias judge is retracted; position pairs are constructed; self-preference has only eighteen pairs; RAG uses eight documents; and the agent smoke suite is a ceiling test."
+    },
+    {
+      "id": "13_tryit",
+      "duration": 9.602,
+      "narration": "Reports, the dashboard snapshot, and the blog post are in the repository. Run the Streamlit dashboard to explore runs, comparisons, failures, and judge reliability yourself. Thanks for watching."
+    }
+  ],
+  "narrated": true,
+  "size_bytes": 3226202
+}

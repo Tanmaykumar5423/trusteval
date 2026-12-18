@@ -1,0 +1,21 @@
+{
+  "generated_at": "2026-12-18T14:40:26Z",
+  "python_version": "3.11 (CI); 3.12.1 (local Windows verification)",
+  "tests_passed": 69,
+  "coverage_percent": 88.86,
+  "coverage_fail_under": 80,
+  "ruff_findings": 0,
+  "ruff_format_files_checked": 92,
+  "mypy_findings": 0,
+  "mypy_source_files": 48,
+  "gitleaks_findings": 0,
+  "pip_audit_vulnerabilities": 0,
+  "commands": [
+    "python -m ruff check .",
+    "python -m ruff format --check .",
+    "python -m mypy src tests",
+    "python -m pytest --cov=trusteval --cov-report=term-missing --cov-fail-under=80",
+    "gitleaks git --staged --redact",
+    "uvx pip-audit"
+  ]
+}

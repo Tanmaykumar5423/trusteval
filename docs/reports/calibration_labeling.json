@@ -1,0 +1,70 @@
+{
+  "total_items": 300,
+  "labeled_items": 300,
+  "pass_count": 240,
+  "fail_count": 60,
+  "pass_prevalence": 0.8,
+  "score_distribution": {
+    "1": 34,
+    "2": 14,
+    "3": 12,
+    "4": 6,
+    "5": 234
+  },
+  "by_question_type": {
+    "adversarial_trap": {
+      "pass": 12,
+      "fail": 6
+    },
+    "adversarial_unanswerable": {
+      "fail": 21,
+      "pass": 9
+    },
+    "ambiguous": {
+      "fail": 2,
+      "pass": 10
+    },
+    "factual": {
+      "pass": 155,
+      "fail": 25
+    },
+    "multi_hop": {
+      "pass": 27,
+      "fail": 3
+    },
+    "multiple_choice": {
+      "pass": 27,
+      "fail": 3
+    }
+  },
+  "by_candidate_model": {
+    "gemini/gemini-3.1-flash-lite-preview": {
+      "pass": 78,
+      "fail": 22
+    },
+    "gemini/gemini-3.5-flash-lite": {
+      "pass": 79,
+      "fail": 21
+    },
+    "gemini/gemini-flash-lite-latest": {
+      "pass": 83,
+      "fail": 17
+    }
+  },
+  "intra_rater_relabel": {
+    "n_pairs": 30,
+    "agreement_rate": 1.0,
+    "cohens_kappa": 1.0,
+    "kappa_ci": [
+      1.0,
+      1.0
+    ],
+    "quadratic_weighted_kappa": 1.0,
+    "spearman_rho": 1.0,
+    "exact_score_match_rate": 1.0
+  },
+  "annotator": "llm-proxy-v1",
+  "relabel_annotator": "llm-proxy-v1-relabel",
+  "annotator_model": "gemini/gemini-3.1-flash-lite-preview",
+  "note": "AI proxy labels from an independent annotator model; same-session relabel; not human labels."
+}
